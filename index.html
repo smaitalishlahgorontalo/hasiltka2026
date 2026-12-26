@@ -1,0 +1,3360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis Komparatif TKA 2025 vs 2026 — SMAIT Al Ishlah Kota Gorontalo</title>
+
+  <!-- Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js 4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Three.js r128 for Interactive 3D Podium & Student Ranking Arena -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       LIQUID GLASS 3D DESIGN SYSTEM — PERMANENT LIGHT THEME
+       ========================================================================== */
+    :root {
+      --bg-base: #eef5f9;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.94);
+      --glass-shadow-hover: 0 28px 64px -14px rgba(14, 165, 233, 0.22), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient Animated Liquid Background Blobs + 3D Spatial Crystals */
+    .liquid-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .liquid-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.56;
+      animation: floatBlob 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .blob-1 {
+      width: 46vw;
+      height: 46vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle at 30% 30%, #34d399, #06b6d4 65%, transparent);
+      animation-duration: 20s;
+    }
+
+    .blob-2 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: 18%;
+      right: -10%;
+      background: radial-gradient(circle at 40% 40%, #60a5fa, #6366f1 68%, transparent);
+      animation-duration: 24s;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 560px;
+      max-height: 560px;
+      bottom: -14%;
+      left: 26%;
+      background: radial-gradient(circle at 50% 50%, #2dd4bf, #38bdf8 65%, transparent);
+      animation-duration: 22s;
+      animation-delay: -10s;
+    }
+
+    /* Floating 3D Liquid Glass Geometric Orbs & Prisms */
+    .bg-crystal-layer {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+    }
+
+    .crystal-3d {
+      position: absolute;
+      border-radius: 28%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.14) 52%, rgba(20, 184, 166, 0.18) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow: 0 24px 48px -14px rgba(14, 165, 233, 0.22), inset 0 2px 6px rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: orbitCrystal3D 16s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .crystal-1 { width: 108px; height: 108px; top: 14%; left: 5%; animation-duration: 15s; }
+    .crystal-2 { width: 82px; height: 82px; top: 44%; right: 4%; border-radius: 50%; animation-duration: 19s; animation-delay: -4s; }
+    .crystal-3 { width: 96px; height: 96px; bottom: 16%; left: 10%; border-radius: 34%; animation-duration: 21s; animation-delay: -8s; }
+    .crystal-4 { width: 68px; height: 68px; top: 72%; right: 11%; border-radius: 22%; animation-duration: 17s; animation-delay: -2s; }
+
+    @keyframes orbitCrystal3D {
+      0% { transform: translate3d(0, 0, 0) rotateX(18deg) rotateY(0deg) rotateZ(0deg); }
+      50% { transform: translate3d(18px, -26px, 45px) rotateX(42deg) rotateY(180deg) rotateZ(22deg); }
+      100% { transform: translate3d(-14px, 18px, -20px) rotateX(24deg) rotateY(360deg) rotateZ(-14deg); }
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+      33% { transform: translate(35px, -28px) scale(1.06) rotate(10deg); }
+      66% { transform: translate(-25px, 32px) scale(0.95) rotate(-8deg); }
+      100% { transform: translate(20px, 12px) scale(1.03) rotate(5deg); }
+    }
+
+    /* Core Liquid Glass Surface + 3D Extruded Depth Rim */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(185%);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 4px 0 -1px rgba(255, 255, 255, 0.72),
+        0 6px 0 -1px rgba(148, 163, 184, 0.16),
+        var(--glass-shadow);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .glass-panel-hover:hover {
+      transform: translateY(-4px) translateZ(10px);
+      box-shadow:
+        0 6px 0 -1px rgba(255, 255, 255, 0.8),
+        0 9px 0 -1px rgba(14, 165, 233, 0.18),
+        var(--glass-shadow-hover);
+    }
+
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 4px 0 -1px rgba(255, 255, 255, 0.82),
+        0 7px 0 -1px rgba(148, 163, 184, 0.18),
+        var(--glass-shadow);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(16px) saturate(175%);
+      -webkit-backdrop-filter: blur(16px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 3px 0 -1px rgba(148, 163, 184, 0.18),
+        0 6px 16px -4px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    /* 3D Tactile Push Buttons */
+    .btn-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      box-shadow:
+        0 4px 0 rgba(15, 23, 42, 0.11),
+        0 10px 20px -8px rgba(14, 165, 233, 0.25),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.2s ease;
+    }
+
+    .btn-3d:hover {
+      transform: translateY(-2px) translateZ(8px);
+      box-shadow:
+        0 6px 0 rgba(15, 23, 42, 0.12),
+        0 14px 26px -8px rgba(13, 148, 136, 0.34),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.78);
+    }
+
+    .btn-3d:active {
+      transform: translateY(2px) translateZ(0px) scale(0.98);
+      box-shadow:
+        0 1px 0 rgba(15, 23, 42, 0.12),
+        0 4px 10px -4px rgba(13, 148, 136, 0.2),
+        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    /* 3D Floating Logo Medallion */
+    .logo-3d-wrap {
+      transform-style: preserve-3d;
+      box-shadow:
+        0 6px 0 rgba(14, 165, 233, 0.14),
+        0 14px 26px -8px rgba(13, 148, 136, 0.28),
+        inset 0 2px 4px rgba(255, 255, 255, 0.95);
+      animation: logoFloat3D 5.5s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat3D {
+      0%, 100% { transform: perspective(600px) rotateY(-8deg) rotateX(4deg) translateY(0px); }
+      50% { transform: perspective(600px) rotateY(8deg) rotateX(-4deg) translateY(-3px); }
+    }
+
+    /* Specular Top Sheen */
+    .glass-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-sheen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 62%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       3D SPATIAL TILT, DEPTH, METALLIC MEDALS & SHIMMER EFFECTS
+       ========================================================================== */
+    .scene-3d {
+      perspective: 1200px;
+    }
+
+    .tilt-3d,
+    .tilt-3d-soft {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .tilt-3d .depth-pop,
+    .tilt-3d-soft .depth-pop {
+      transform: translateZ(22px);
+    }
+
+    .tilt-3d .depth-mid,
+    .tilt-3d-soft .depth-mid {
+      transform: translateZ(12px);
+    }
+
+    .glare-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 2;
+    }
+
+    /* 3D Table Row Elevation */
+    .row-3d {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+    }
+
+    .row-3d:hover {
+      transform: perspective(900px) translateZ(8px) translateY(-1px) scale(1.003);
+      box-shadow: 0 10px 24px -10px rgba(14, 165, 233, 0.28);
+      position: relative;
+      z-index: 3;
+    }
+
+    /* 3D Glossy Cylindrical Progress Bar */
+    .bar-3d-track {
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.14), 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .bar-3d-fill {
+      position: relative;
+      box-shadow: 0 3px 10px -2px rgba(13, 148, 136, 0.42), inset 0 2px 2px rgba(255, 255, 255, 0.65), inset 0 -2px 3px rgba(0, 0, 0, 0.14);
+    }
+
+    .bar-3d-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.05) 55%, transparent 100%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* 3D Metallic Medals */
+    .medal-3d {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      border-radius: 1rem;
+      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.85), inset 0 -3px 6px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    .medal-3d::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 55%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      transform: rotate(25deg);
+      animation: shimmerSweep 3.8s ease-in-out infinite;
+    }
+
+    .medal-gold {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 48%, #d97706 100%);
+      color: #78350f;
+      border: 1px solid rgba(254, 240, 138, 0.9);
+    }
+
+    .medal-silver {
+      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 48%, #94a3b8 100%);
+      color: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    .medal-bronze {
+      background: linear-gradient(135deg, #fed7aa 0%, #ea580c 52%, #9a3412 100%);
+      color: #fff7ed;
+      border: 1px solid rgba(254, 215, 170, 0.85);
+    }
+
+    @keyframes shimmerSweep {
+      0%, 55% { left: -80%; }
+      100% { left: 145%; }
+    }
+
+    @keyframes float3D {
+      0%, 100% { transform: translateY(0px) translateZ(16px) rotateZ(0deg); }
+      50% { transform: translateY(-5px) translateZ(24px) rotateZ(2deg); }
+    }
+
+    .float-3d {
+      animation: float3D 4.2s ease-in-out infinite;
+    }
+
+    /* 3D Three.js Stage Container */
+    .stage-3d-wrap {
+      position: relative;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.56) 55%, rgba(204, 251, 241, 0.46) 100%);
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.95), 0 22px 52px -14px rgba(14, 165, 233, 0.25);
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .stage-3d-wrap:active {
+      cursor: grabbing;
+    }
+
+    .stage-3d-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+      z-index: 10;
+    }
+
+    /* Confetti burst layer */
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiDrop 1.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.4); opacity: 0; }
+    }
+
+    /* Tabular numbers for crisp alignment */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Active Tab Styling with 3D Lift */
+    .tab-btn {
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .tab-btn:hover:not(.active) {
+      transform: translateY(-2px) translateZ(6px);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      color: #ffffff !important;
+      transform: translateY(-2px) translateZ(10px);
+      box-shadow:
+        0 4px 0 rgba(13, 148, 136, 0.35),
+        0 10px 22px -6px rgba(13, 148, 136, 0.55),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.52);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Smooth 3D Spatial Reveal & Tab/Modal Flip Animations */
+    @keyframes fadeSlideUp3D {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateX(10deg) translateY(24px) translateZ(-36px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateX(0deg) translateY(0) translateZ(0) scale(1);
+      }
+    }
+
+    @keyframes modalFlip3D {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateX(-14deg) scale(0.90) translateY(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateX(0deg) scale(1) translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: fadeSlideUp3D 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-3d-enter {
+      animation: modalFlip3D 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Scroll-triggered 3D Reveal */
+    .reveal-3d {
+      opacity: 0;
+      transform: perspective(1200px) rotateX(8deg) translateY(24px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+    }
+
+    /* Progress bar smooth transition */
+    .bar-fill {
+      transition: width 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.32);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+
+    /* Print optimization */
+    @media print {
+      .no-print { display: none !important; }
+      .liquid-canvas { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .glass-panel, .glass-strong {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        backdrop-filter: none !important;
+      }
+      .reveal-3d { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500/25 selection:text-teal-900">
+
+  <!-- Ambient Liquid Glass Background + 3D Spatial Crystals -->
+  <div class="liquid-canvas" aria-hidden="true">
+    <div class="liquid-blob blob-1"></div>
+    <div class="liquid-blob blob-2"></div>
+    <div class="liquid-blob blob-3"></div>
+    <div id="bgCrystalLayer" class="bg-crystal-layer">
+      <div class="crystal-3d crystal-1"></div>
+      <div class="crystal-3d crystal-2"></div>
+      <div class="crystal-3d crystal-3"></div>
+      <div class="crystal-3d crystal-4"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       STICKY GLASS HEADER (3D LIQUID GLASS — LIGHT THEME ONLY)
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2 no-print scene-3d">
+    <div class="max-w-7xl mx-auto tilt-3d-soft glass-strong glass-sheen rounded-3xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="glare-overlay"></div>
+      <!-- Brand Identity with 3D Floating Yayasan Al Ishlah Logo -->
+      <div class="flex items-center gap-3.5 min-w-0 depth-mid">
+        <div class="logo-3d-wrap relative shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/90 p-1.5 border border-white flex items-center justify-center overflow-hidden">
+          <img
+            src="https://iili.io/i3e4eEJZ.png"
+            alt="Logo Yayasan Al Ishlah"
+            class="w-full h-full object-contain"
+            onerror="this.onerror=null; this.src='https://placehold.co/120x120/0d9488/ffffff?text=AL+ISHLAH';"
+          />
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide uppercase bg-teal-500/15 text-teal-700 border border-teal-500/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></span>
+              DKHTKA Kemendikdasmen • 3D Edition
+            </span>
+            <span class="hidden md:inline text-xs font-medium text-slate-500">NPSN: 70015681</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 truncate">
+            Analisis Komparatif TKA 2025 vs 2026
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 truncate">
+            SMA Islam Terpadu Al Ishlah • Kota Gorontalo • Kepsek: Herlis Setiawan Karim, M.Pd
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Actions (3D Tactile Buttons) -->
+      <div class="flex items-center gap-2.5 ml-auto depth-mid">
+        <button
+          id="btnMethodology"
+          type="button"
+          class="btn-3d glass-pill px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white/90 transition flex items-center gap-1.5 cursor-pointer"
+          title="Lihat Penjelasan Skala Nilai 2025 vs 2026"
+        >
+          <i data-lucide="info" class="w-4 h-4 text-sky-600"></i>
+          <span class="hidden sm:inline">Skala Nilai</span>
+        </button>
+
+        <button
+          onclick="window.print()"
+          type="button"
+          class="btn-3d px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-500 hover:to-sky-500 transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Cetak Laporan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN CONTENT CONTAINER
+       ====================================================================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-16 space-y-6 scene-3d">
+
+    <!-- Collapsible Official Scale Reference Banner -->
+    <section id="methodologyBanner" class="tilt-3d-soft glass-panel glass-sheen rounded-3xl p-4 sm:p-5 border-l-4 border-l-sky-500 animate-reveal">
+      <div class="glare-overlay"></div>
+      <div class="flex items-start justify-between gap-4 depth-mid">
+        <div class="flex items-start gap-3.5 w-full">
+          <div class="shrink-0 w-10 h-10 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center mt-0.5 float-3d">
+            <i data-lucide="scale" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="font-bold text-slate-900">
+                Acuan Resmi Skala Penilaian TKA SMA 2025 vs 2026
+              </p>
+              <button id="closeBannerBtn" type="button" class="no-print text-slate-400 hover:text-slate-700 p-1 rounded-xl transition cursor-pointer" title="Sembunyikan info">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Official Scale Comparison Table -->
+            <div class="overflow-x-auto rounded-2xl border border-white/80 bg-white/60 shadow-inner">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-900/[0.04] text-slate-600 border-b border-slate-200/70">
+                    <th class="py-2.5 px-3.5 font-bold">Aspek Penilaian</th>
+                    <th class="py-2.5 px-3.5 font-bold text-indigo-700">TKA SMA 2025</th>
+                    <th class="py-2.5 px-3.5 font-bold text-teal-700">TKA SMA 2026</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200/60">
+                  <tr class="hover:bg-white/60">
+                    <td class="py-2 px-3.5 font-semibold text-slate-800">Skor Minimal</td>
+                    <td class="py-2 px-3.5 tabular-nums font-bold text-indigo-700">0</td>
+                    <td class="py-2 px-3.5 tabular-nums font-bold text-teal-700">200</td>
+                  </tr>
+                  <tr class="hover:bg-white/60">
+                    <td class="py-2 px-3.5 font-semibold text-slate-800">Skor Maksimal</td>
+                    <td class="py-2 px-3.5 tabular-nums font-bold text-indigo-700">100</td>
+                    <td class="py-2 px-3.5 tabular-nums font-bold text-teal-700">800</td>
+                  </tr>
+                  <tr class="hover:bg-white/60">
+                    <td class="py-2 px-3.5 font-semibold text-slate-800">Dasar Aturan</td>
+                    <td class="py-2 px-3.5 font-medium text-slate-700">Kepmen 95/M/2025</td>
+                    <td class="py-2 px-3.5 font-medium text-slate-700">Kepmendikdasmen 56/2026</td>
+                  </tr>
+                  <tr class="hover:bg-white/60">
+                    <td class="py-2 px-3.5 font-semibold text-slate-800">Sifat Skor</td>
+                    <td class="py-2 px-3.5 text-slate-600">Skala pelaporan lama (0–100)</td>
+                    <td class="py-2 px-3.5 text-slate-600">Estimasi kemampuan berbasis <strong>IRT 2PL</strong> (dua desimal)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="text-[11px] sm:text-xs text-slate-600">
+              Agar perbandingan antar-tahun tetap proporsional, dasbor ini menyajikan <strong>3 sudut pandang serentak</strong>:
+              (1) <strong>Indeks Ternormalisasi (0–100)</strong> dengan rumus TKA 2026 <code class="px-1.5 py-0.5 rounded bg-teal-500/10 text-teal-700 font-semibold">((Skor − 200) ÷ 600) × 100</code>,
+              (2) <strong>Skor Asli</strong> pada tiap kartu/tooltip, serta
+              (3) <strong>Predikat Resmi Kemendikdasmen</strong> (<em>Istimewa, Baik, Memadai, Kurang</em>) sebagai pembanding lintas sistem.
+              <em>Catatan: 1 peserta 2026 (Silvawati Tomomi) bernilai (-) sehingga tidak masuk rata-rata aktif (n aktif 2026 = 22 siswa; 2025 = 12 siswa).</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         KPI EXECUTIVE SUMMARY CARDS (3D TILT + SPECULAR GLARE)
+         ==================================================================== -->
+    <section id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 scene-3d">
+      <!-- Rendered dynamically via JS -->
+    </section>
+
+    <!-- ====================================================================
+         NAVIGATION TABS (3D LIQUID GLASS PILLS)
+         ==================================================================== -->
+    <nav class="no-print flex justify-center">
+      <div class="glass-pill rounded-2xl p-1.5 inline-flex flex-wrap justify-center gap-1.5 w-full sm:w-auto">
+        <button data-tab="overview" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Grafik Utama</span>
+        </button>
+        <button data-tab="ranking" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          <span>Peringkat 3D</span>
+        </button>
+        <button data-tab="subjects" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Detail Per Mapel</span>
+        </button>
+        <button data-tab="predicates" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="award" class="w-4 h-4"></i>
+          <span>Distribusi Predikat</span>
+        </button>
+        <button data-tab="students" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Data Siswa</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ====================================================================
+         TAB 1: GRAFIK UTAMA & INSIGHT EKSEKUTIF
+         ==================================================================== -->
+    <div id="tab-overview" class="tab-section space-y-6 animate-reveal scene-3d">
+
+      <!-- Main Comparison Bar Chart Card -->
+      <div class="tilt-3d-soft reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+        <div class="glare-overlay"></div>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5 depth-mid">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
+              Perbandingan Nilai Per Mata Pelajaran (2025 vs 2026)
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-700 border border-teal-500/25">3D Prisma</span>
+            </h2>
+            <p id="mainChartSubtitle" class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Menampilkan Indeks Rata-rata Ternormalisasi (skala 0–100). Arahkan kursor / sentuh batang untuk melihat skor asli &amp; rincian.
+            </p>
+          </div>
+
+          <!-- Interactive Chart Controls -->
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <div class="glass-pill rounded-2xl p-1 flex items-center gap-1 text-xs font-semibold">
+              <button data-cat="common" class="cat-filter-btn btn-3d px-3 py-1.5 rounded-xl bg-teal-600 text-white transition cursor-pointer">10 Mapel Bersama</button>
+              <button data-cat="wajib" class="cat-filter-btn px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white/70 transition cursor-pointer">Wajib (3)</button>
+              <button data-cat="pilihan" class="cat-filter-btn px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white/70 transition cursor-pointer">Pilihan (7)</button>
+              <button data-cat="all" class="cat-filter-btn px-3 py-1.5 rounded-xl text-slate-600 hover:bg-white/70 transition cursor-pointer">Semua (13)</button>
+            </div>
+
+            <select id="metricSelector" class="glass-pill rounded-2xl px-3.5 py-2 text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-teal-500/40 cursor-pointer">
+              <option value="score">Metrik: Indeks Skor (0–100)</option>
+              <option value="competent">Metrik: % Kompeten (≥ Memadai)</option>
+              <option value="high">Metrik: % Unggul (Baik + Istimewa)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="relative w-full h-[340px] sm:h-[400px]">
+          <canvas id="mainComparisonChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Two-Column Charts Row: Radar Profile + Delta Horizontal Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 scene-3d">
+        <div class="lg:col-span-6 tilt-3d-soft reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6 flex flex-col">
+          <div class="glare-overlay"></div>
+          <div class="mb-4 depth-mid">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Peta Kekuatan Akademik (Radar 3D Mapel Utama)
+            </h3>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Perbandingan profil keseimbangan nilai pada 7 mata pelajaran dengan peserta terbanyak (Indeks 0–100).
+            </p>
+          </div>
+          <div class="relative flex-1 min-h-[300px] sm:min-h-[330px]">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 tilt-3d-soft reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6 flex flex-col">
+          <div class="glare-overlay"></div>
+          <div class="mb-4 depth-mid">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Perubahan Indeks Nilai (Delta 3D 2025 → 2026)
+            </h3>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Selisih poin indeks (skala 0–100) per mata pelajaran bersama. Hijau menunjukkan kenaikan, merah muda menunjukkan penurunan.
+            </p>
+          </div>
+          <div class="relative flex-1 min-h-[300px] sm:min-h-[330px]">
+            <canvas id="deltaChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive Insights & Strategic Recommendations -->
+      <div class="reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-500 to-sky-500 text-white flex items-center justify-center shadow-lg shadow-teal-500/25 float-3d">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Temuan Utama &amp; Rekomendasi Strategis SMAIT Al Ishlah
+            </h3>
+            <p class="text-xs text-slate-600">
+              Dihitung otomatis dari keseluruhan data DKHTKA 2025 dan 2026 untuk pengambilan keputusan akademik.
+            </p>
+          </div>
+        </div>
+
+        <div id="insightsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 scene-3d">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Quick Spotlight Preview: Top 3 Ranking TKA 2026 -->
+      <div class="reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl medal-3d medal-gold float-3d">
+              <i data-lucide="crown" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Sorotan 3 Besar Peringkat Siswa (TKA 2026)
+              </h3>
+              <p class="text-xs text-slate-600">
+                Peringkat teratas berdasarkan rata-rata 5 mata pelajaran (IRT 2PL 200–800).
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="switchTab('ranking')"
+            class="btn-3d no-print px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-amber-500 via-teal-500 to-sky-500 hover:brightness-105 transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <i data-lucide="box" class="w-4 h-4"></i>
+            <span>Buka Panggung Peringkat 3D</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="overviewTop3Grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 scene-3d">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 2: PERINGKAT 3D INTERAKTIF (THREE.JS PODIUM + LEADERBOARD)
+         ==================================================================== -->
+    <div id="tab-ranking" class="tab-section hidden space-y-6 animate-reveal scene-3d">
+      <!-- Controls & 3D WebGL Stage -->
+      <div class="reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl medal-3d medal-gold shrink-0 float-3d">
+              <i data-lucide="trophy" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                  Panggung Peringkat Siswa 3D Interaktif
+                </h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-teal-500/15 to-sky-500/15 text-teal-800 border border-teal-500/30">
+                  WebGL 3D Liquid Glass
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                Seret layar 3D dengan mouse atau jari untuk memutar sudut pandang podium &amp; arena peringkat seluruh siswa.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <!-- Year Switch -->
+            <div class="glass-pill rounded-2xl p-1 flex items-center gap-1 text-xs font-semibold">
+              <button data-rankyear="2026" class="rank-year-btn px-3.5 py-1.5 rounded-xl bg-teal-600 text-white shadow-sm cursor-pointer">TKA 2026 (22 Aktif)</button>
+              <button data-rankyear="2025" class="rank-year-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white/70 cursor-pointer">TKA 2025 (12 Aktif)</button>
+            </div>
+
+            <!-- Criteria Selector -->
+            <select id="rankCriteriaSelector" class="glass-pill rounded-2xl px-3.5 py-2 text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-teal-500/40 cursor-pointer">
+              <option value="all5">Dasar: Rata-rata 5 Mapel</option>
+              <option value="wajib">Dasar: Rata-rata 3 Mapel Wajib</option>
+              <option value="Bahasa Indonesia">Mapel: Bahasa Indonesia</option>
+              <option value="Matematika">Mapel: Matematika</option>
+              <option value="Bahasa Inggris">Mapel: Bahasa Inggris</option>
+            </select>
+
+            <button
+              id="btnCelebrate3D"
+              type="button"
+              class="btn-3d px-3.5 py-2 rounded-2xl text-xs font-bold text-amber-900 bg-gradient-to-r from-amber-200 to-yellow-300 hover:brightness-105 border border-amber-300/80 transition flex items-center gap-1.5 cursor-pointer"
+              title="Nyalakan Efek Selebrasi 3D"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Selebrasi</span>
+            </button>
+
+            <button
+              id="btnResetCam3D"
+              type="button"
+              class="btn-3d glass-pill p-2 rounded-2xl text-slate-700 hover:bg-white/85 transition cursor-pointer"
+              title="Reset Sudut Kamera 3D"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D WebGL Canvas Arena -->
+        <div id="podium3DStage" class="stage-3d-wrap mt-5 rounded-3xl border border-white/85 overflow-hidden h-[360px] sm:h-[430px] w-full">
+          <canvas id="threePodiumCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Floating 3D Projected Labels for Top 3 -->
+          <div id="podium3DLabels" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+          <!-- Interaction Hint Badge -->
+          <div class="no-print absolute bottom-3 left-3 glass-pill px-3 py-1.5 rounded-xl text-[11px] font-semibold text-slate-700 flex items-center gap-1.5 pointer-events-none">
+            <i data-lucide="move-3d" class="w-3.5 h-3.5 text-teal-600"></i>
+            <span>Geser untuk putar 3D • Klik nama juara untuk rapor</span>
+          </div>
+
+          <div id="podium3DScaleBadge" class="absolute top-3 right-3 glass-pill px-3 py-1.5 rounded-xl text-[11px] font-bold text-teal-800 pointer-events-none">
+            Skala IRT 2PL (200–800)
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 3 Spatial 3D Tilt Champion Cards -->
+      <div id="rankingTop3Cards" class="grid grid-cols-1 md:grid-cols-3 gap-5 scene-3d">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Full Interactive 3D Ranked Leaderboard -->
+      <div class="reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Papan Peringkat Lengkap Per Siswa
+            </h3>
+            <p id="rankingSubtitle" class="text-xs text-slate-600 mt-0.5">
+              Diurutkan dari nilai tertinggi ke terendah. Klik baris siswa untuk membuka rapor komparatif lengkap.
+            </p>
+          </div>
+          <div class="relative w-full sm:w-64 no-print">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="rankSearchInput"
+              type="text"
+              placeholder="Cari nama di peringkat..."
+              class="w-full glass-pill rounded-2xl pl-9 pr-4 py-2 text-xs text-slate-800 placeholder-slate-400 outline-none focus:ring-2 focus:ring-teal-500/40"
+            />
+          </div>
+        </div>
+
+        <div id="rankingLeaderboardList" class="space-y-3 scene-3d">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 3: DETAIL PER MATA PELAJARAN
+         ==================================================================== -->
+    <div id="tab-subjects" class="tab-section hidden space-y-6 animate-reveal scene-3d">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            Kartu Evaluasi Lengkap Per Mata Pelajaran
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Menampilkan rata-rata asli, indeks ternormalisasi, nilai terendah–tertinggi, jumlah peminat, dan distribusi predikat 3D.
+          </p>
+        </div>
+        <div class="glass-pill rounded-2xl p-1 inline-flex items-center gap-1 text-xs font-semibold self-start">
+          <button data-subfilter="all" class="sub-card-filter px-3 py-1.5 rounded-xl bg-teal-600 text-white shadow-sm cursor-pointer">Semua (13)</button>
+          <button data-subfilter="wajib" class="sub-card-filter px-3 py-1.5 rounded-xl text-slate-600 cursor-pointer">Wajib (3)</button>
+          <button data-subfilter="pilihan" class="sub-card-filter px-3 py-1.5 rounded-xl text-slate-600 cursor-pointer">Pilihan (10)</button>
+        </div>
+      </div>
+
+      <!-- Subject Cards Grid -->
+      <div id="subjectCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 scene-3d">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Summary Table -->
+      <div class="tilt-3d-soft reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+        <div class="glare-overlay"></div>
+        <h3 class="text-base font-extrabold text-slate-900 mb-4 depth-mid">
+          Tabel Ringkasan Statistik Komparatif Per Mapel
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-300/60 text-slate-600">
+                <th class="py-3 px-3 font-bold">Mata Pelajaran</th>
+                <th class="py-3 px-2 font-bold text-center">Jenis</th>
+                <th class="py-3 px-2 font-bold text-right">n (25/26)</th>
+                <th class="py-3 px-3 font-bold text-right">Rerata 2025<br><span class="text-[10px] font-normal">(Skala 0–100)</span></th>
+                <th class="py-3 px-3 font-bold text-right">Rerata 2026<br><span class="text-[10px] font-normal">(IRT 200–800)</span></th>
+                <th class="py-3 px-3 font-bold text-right">Indeks 2026<br><span class="text-[10px] font-normal">(Norm. 0–100)</span></th>
+                <th class="py-3 px-3 font-bold text-right">Perubahan<br><span class="text-[10px] font-normal">(Indeks)</span></th>
+                <th class="py-3 px-3 font-bold text-right">≥ Memadai<br><span class="text-[10px] font-normal">(25 → 26)</span></th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody" class="divide-y divide-slate-200/50 tabular-nums">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 4: ANALISIS PREDIKAT (APPLE-TO-APPLE 3D)
+         ==================================================================== -->
+    <div id="tab-predicates" class="tab-section hidden space-y-6 animate-reveal scene-3d">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 scene-3d">
+        <!-- Overall Predicate Doughnut 2025 vs 2026 -->
+        <div class="lg:col-span-5 tilt-3d-soft reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+          <div class="glare-overlay"></div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 depth-mid">
+            Proporsi Predikat Keseluruhan (Donat 3D)
+          </h3>
+          <p class="text-xs text-slate-600 mt-0.5 mb-4">
+            Total 60 entri nilai (2025) dibanding 110 entri nilai aktif (2026). Indikator paling objektif lintas sistem penskoran.
+          </p>
+          <div class="relative h-[280px] sm:h-[310px]">
+            <canvas id="overallPredicateChart"></canvas>
+          </div>
+          <div id="predicateSummaryPills" class="grid grid-cols-2 gap-2.5 mt-4 scene-3d">
+            <!-- Dynamic summary -->
+          </div>
+        </div>
+
+        <!-- Stacked Horizontal Predicate Chart Per Subject -->
+        <div class="lg:col-span-7 tilt-3d-soft reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+          <div class="glare-overlay"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 depth-mid">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                Sebaran Predikat Per Mapel (3D Bertumpuk)
+              </h3>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Persentase siswa pada kategori Istimewa, Baik, Memadai, dan Kurang.
+              </p>
+            </div>
+            <div class="glass-pill rounded-xl p-1 flex items-center gap-1 text-xs font-semibold">
+              <button data-predyear="both" class="pred-year-btn px-2.5 py-1 rounded-lg bg-teal-600 text-white cursor-pointer">Bandingkan</button>
+              <button data-predyear="2025" class="pred-year-btn px-2.5 py-1 rounded-lg text-slate-600 cursor-pointer">2025</button>
+              <button data-predyear="2026" class="pred-year-btn px-2.5 py-1 rounded-lg text-slate-600 cursor-pointer">2026</button>
+            </div>
+          </div>
+          <div class="relative h-[420px] sm:h-[460px]">
+            <canvas id="predicateStackedChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Electives Popularity Shift Chart -->
+      <div class="tilt-3d-soft reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+        <div class="glare-overlay"></div>
+        <div class="mb-4 depth-mid">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+            Pergeseran Peminatan Mata Pelajaran Pilihan (3D Prisma)
+          </h3>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Jumlah siswa aktif yang memilih tiap mata pelajaran pilihan. Terlihat pertumbuhan besar pada PPKn dan Sosiologi di tahun 2026.
+          </p>
+        </div>
+        <div class="relative h-[290px]">
+          <canvas id="popularityChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TAB 5: DATA SISWA INTERAKTIF
+         ==================================================================== -->
+    <div id="tab-students" class="tab-section hidden space-y-5 animate-reveal scene-3d">
+      <div class="reveal-3d glass-panel glass-sheen rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Inspektor Nilai &amp; Peringkat Per Peserta Didik
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Klik baris siswa mana pun untuk membuka rapor detail dibanding rata-rata angkatannya.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Cohort Switch -->
+            <div class="glass-pill rounded-2xl p-1 flex items-center gap-1 text-xs font-semibold">
+              <button data-styear="2026" class="st-year-btn px-3.5 py-1.5 rounded-xl bg-teal-600 text-white shadow-sm cursor-pointer">TKA 2026 (23)</button>
+              <button data-styear="2025" class="st-year-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white/70 cursor-pointer">TKA 2025 (12)</button>
+            </div>
+
+            <!-- Sort Selector -->
+            <select id="studentSortSelect" class="glass-pill rounded-2xl px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-teal-500/40 cursor-pointer">
+              <option value="rank">Urut: Peringkat (#1 → akhir)</option>
+              <option value="no">Urut: No. Urut DKHTKA</option>
+            </select>
+
+            <!-- Search Input -->
+            <div class="relative flex-1 sm:w-60">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="studentSearchInput"
+                type="text"
+                placeholder="Cari nama / NISN / mapel..."
+                class="w-full glass-pill rounded-2xl pl-9 pr-4 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none focus:ring-2 focus:ring-teal-500/40"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-300/60 text-slate-600">
+                <th class="py-3 px-2.5 font-bold text-center">Rank</th>
+                <th class="py-3 px-2 font-bold">No</th>
+                <th class="py-3 px-3 font-bold">Nama Peserta &amp; NISN</th>
+                <th class="py-3 px-2.5 font-bold text-right">B. Indo</th>
+                <th class="py-3 px-2.5 font-bold text-right">Matematika</th>
+                <th class="py-3 px-2.5 font-bold text-right">B. Inggris</th>
+                <th class="py-3 px-3 font-bold">Pilihan 1</th>
+                <th class="py-3 px-3 font-bold">Pilihan 2</th>
+                <th class="py-3 px-2.5 font-bold text-right">Rerata</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody" class="divide-y divide-slate-200/50 tabular-nums">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 pt-4 pb-2 space-y-1">
+      <p class="font-semibold text-slate-600">
+        Yayasan Al Ishlah • SMA Islam Terpadu Al Ishlah Kota Gorontalo (NPSN 70015681)
+      </p>
+      <p>
+        Sumber Data: Daftar Kolektif Hasil Tes Kemampuan Akademik (DKHTKA) Kemendikdasmen Tahun 2025 &amp; 2026.
+      </p>
+    </footer>
+  </main>
+
+  <!-- ======================================================================
+       STUDENT DETAIL LIQUID GLASS MODAL (3D FLIP ENTRANCE)
+       ====================================================================== -->
+  <div id="studentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/45 backdrop-blur-md scene-3d">
+    <div id="studentModalCard" class="glass-strong glass-sheen rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl modal-3d-enter">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200/70">
+        <div class="flex items-center gap-3">
+          <div id="modalAvatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-sky-500 text-white font-extrabold text-lg flex items-center justify-center shadow-lg shadow-teal-500/25 float-3d">
+            A
+          </div>
+          <div>
+            <span id="modalYearBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 mb-1">TKA 2026</span>
+            <h3 id="modalName" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Nama Siswa</h3>
+            <p id="modalMeta" class="text-xs text-slate-500 mt-0.5">NISN • TTL</p>
+          </div>
+        </div>
+        <button id="closeModalBtn" type="button" class="btn-3d p-2 rounded-xl bg-white/75 hover:bg-white text-slate-600 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modalBody" class="pt-5 space-y-4 scene-3d">
+        <!-- Dynamically injected student scores -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       APPLICATION LOGIC & DATA ENGINE
+       ====================================================================== -->
+  <script>
+    /* ========================================================================
+       1. COMPLETE VERIFIED DKHTKA DATASETS (2025 & 2026)
+       ======================================================================== */
+    const DATA_2025 = [
+      { no: 1,  peserta: "T3-25-29-01-1002-0001-8", nisn: "0081263766", nama: "MOHAMAD RIZKY MONDJO", ttl: "Gorontalo, 27 Januari 2008",
+        bindo: { v: 65.93, p: "Istimewa" }, mat: { v: 31.97, p: "Kurang" }, bing: { v: 36.77, p: "Baik" },
+        p1: { mapel: "Matematika Tingkat Lanjut", v: 29.54, p: "Kurang" }, p2: { mapel: "Fisika", v: 31.12, p: "Kurang" } },
+      { no: 2,  peserta: "T3-25-29-01-1002-0002-7", nisn: "0089798053", nama: "NURFAYZAN RUIBA", ttl: "Patilanggio, 27 Januari 2008",
+        bindo: { v: 55.16, p: "Baik" }, mat: { v: 48.41, p: "Baik" }, bing: { v: 5.00, p: "Kurang" },
+        p1: { mapel: "Kimia", v: 49.55, p: "Baik" }, p2: { mapel: "Biologi", v: 43.80, p: "Kurang" } },
+      { no: 3,  peserta: "T3-25-29-01-1002-0003-6", nisn: "0088690030", nama: "Muhammad Ragah Batindo Marulitua Sitorus", ttl: "Jakarta, 24 Maret 2008",
+        bindo: { v: 73.56, p: "Istimewa" }, mat: { v: 38.61, p: "Memadai" }, bing: { v: 52.97, p: "Istimewa" },
+        p1: { mapel: "Matematika Tingkat Lanjut", v: 29.93, p: "Kurang" }, p2: { mapel: "Fisika", v: 37.60, p: "Kurang" } },
+      { no: 4,  peserta: "T3-25-29-01-1002-0004-5", nisn: "0088261622", nama: "Dzakwan Lukmanul Hakim Tahir Rauf", ttl: "Kab. Gorontalo, 21 Agustus 2008",
+        bindo: { v: 54.08, p: "Baik" }, mat: { v: 45.99, p: "Baik" }, bing: { v: 30.17, p: "Memadai" },
+        p1: { mapel: "Bahasa Indonesia Tingkat Lanjut", v: 82.29, p: "Istimewa" }, p2: { mapel: "Sosiologi", v: 60.88, p: "Memadai" } },
+      { no: 5,  peserta: "T3-25-29-01-1002-0005-4", nisn: "0083878718", nama: "Nursyifa Aprinka Antu", ttl: "Kab. Gorontalo, 18 April 2008",
+        bindo: { v: 52.36, p: "Baik" }, mat: { v: 48.50, p: "Baik" }, bing: { v: 25.65, p: "Memadai" },
+        p1: { mapel: "Kimia", v: 39.50, p: "Memadai" }, p2: { mapel: "Biologi", v: 56.04, p: "Memadai" } },
+      { no: 6,  peserta: "T3-25-29-01-1002-0006-3", nisn: "0089363166", nama: "ARLI RAHMAN POMALINGO", ttl: "Kota Gorontalo, 29 Maret 2008",
+        bindo: { v: 44.50, p: "Baik" }, mat: { v: 28.78, p: "Kurang" }, bing: { v: 18.41, p: "Kurang" },
+        p1: { mapel: "Ekonomi", v: 26.37, p: "Kurang" }, p2: { mapel: "Sosiologi", v: 69.79, p: "Baik" } },
+      { no: 7,  peserta: "T3-25-29-01-1002-0007-2", nisn: "0084555646", nama: "MUHADZDZIB RIFQI HANIF", ttl: "Gorontalo, 5 Februari 2008",
+        bindo: { v: 73.21, p: "Istimewa" }, mat: { v: 47.79, p: "Baik" }, bing: { v: 42.49, p: "Istimewa" },
+        p1: { mapel: "Bahasa Indonesia Tingkat Lanjut", v: 90.35, p: "Istimewa" }, p2: { mapel: "Geografi", v: 85.99, p: "Istimewa" } },
+      { no: 8,  peserta: "T3-25-29-01-1002-0008-9", nisn: "0088220050", nama: "ABDULLAH HILMAN MUMTAZ", ttl: "Gorontalo, 10 Februari 2008",
+        bindo: { v: 65.56, p: "Istimewa" }, mat: { v: 43.72, p: "Memadai" }, bing: { v: 27.44, p: "Memadai" },
+        p1: { mapel: "Kimia", v: 29.93, p: "Kurang" }, p2: { mapel: "Biologi", v: 48.07, p: "Memadai" } },
+      { no: 9,  peserta: "T3-25-29-01-1002-0009-8", nisn: "0091397281", nama: "KHAIRUNNISA DERAYNA FANDA ACHMAD", ttl: "Bandung, 1 Januari 2009",
+        bindo: { v: 53.08, p: "Baik" }, mat: { v: 45.67, p: "Baik" }, bing: { v: 48.97, p: "Istimewa" },
+        p1: { mapel: "Kimia", v: 42.00, p: "Memadai" }, p2: { mapel: "Biologi", v: 61.93, p: "Baik" } },
+      { no: 10, peserta: "T3-25-29-01-1002-0010-7", nisn: "3071813103", nama: "MOHAMMAD ABDUL RIZKY HUNOWU", ttl: "Gorontalo, 18 Juli 2007",
+        bindo: { v: 41.21, p: "Memadai" }, mat: { v: 34.96, p: "Memadai" }, bing: { v: 28.91, p: "Memadai" },
+        p1: { mapel: "Matematika Tingkat Lanjut", v: 27.95, p: "Kurang" }, p2: { mapel: "Biologi", v: 40.92, p: "Kurang" } },
+      { no: 11, peserta: "T3-25-29-01-1002-0011-6", nisn: "0087315676", nama: "Aisyah Shofiyah Binti Adnan", ttl: "Kab. Gorontalo, 10 Agustus 2008",
+        bindo: { v: 65.96, p: "Istimewa" }, mat: { v: 38.13, p: "Memadai" }, bing: { v: 39.15, p: "Istimewa" },
+        p1: { mapel: "Matematika Tingkat Lanjut", v: 44.01, p: "Memadai" }, p2: { mapel: "Fisika", v: 5.00, p: "Kurang" } },
+      { no: 12, peserta: "T3-25-29-01-1002-0012-5", nisn: "0075260262", nama: "MOHAMAD IZZULHAQ MEGE", ttl: "Kab. Gorontalo, 21 Desember 2007",
+        bindo: { v: 52.97, p: "Baik" }, mat: { v: 35.88, p: "Memadai" }, bing: { v: 18.29, p: "Kurang" },
+        p1: { mapel: "Kimia", v: 16.98, p: "Kurang" }, p2: { mapel: "Biologi", v: 42.11, p: "Kurang" } }
+    ];
+
+    const DATA_2026 = [
+      { no: 1,  peserta: "T3-26-29-01-1002-0001-8", nisn: "3090211529", nama: "Ahyan Keysan Jadulhaq Laliyo", ttl: "Gorontalo, 17 Maret 2009",
+        bindo: { v: 575.34, p: "Memadai" }, bing: { v: 664.59, p: "Baik" }, mat: { v: 581.22, p: "Memadai" },
+        p1: { mapel: "Matematika Tingkat Lanjut", v: 634.74, p: "Baik" }, p2: { mapel: "Biologi", v: 452.24, p: "Memadai" } },
+      { no: 2,  peserta: "T3-26-29-01-1002-0002-7", nisn: "3097526879", nama: "FATHIL ALSAAJID UMAR", ttl: "Kendari, 21 Maret 2009",
+        bindo: { v: 516.40, p: "Memadai" }, bing: { v: 538.89, p: "Memadai" }, mat: { v: 553.76, p: "Memadai" },
+        p1: { mapel: "Kimia", v: 490.66, p: "Memadai" }, p2: { mapel: "Biologi", v: 506.17, p: "Memadai" } },
+      { no: 3,  peserta: "T3-26-29-01-1002-0003-6", nisn: "0097866544", nama: "Wahid Adrian Katili", ttl: "Kab. Gorontalo, 30 Januari 2009",
+        bindo: { v: 534.02, p: "Memadai" }, bing: { v: 645.52, p: "Baik" }, mat: { v: 510.04, p: "Memadai" },
+        p1: { mapel: "Fisika", v: 489.80, p: "Memadai" }, p2: { mapel: "Kimia", v: 746.22, p: "Istimewa" } },
+      { no: 4,  peserta: "T3-26-29-01-1002-0004-5", nisn: "3094924680", nama: "KHALISAH NAJIYAH YUNUS", ttl: "Gorontalo, 29 Mei 2009",
+        bindo: { v: 502.80, p: "Memadai" }, bing: { v: 604.69, p: "Baik" }, mat: { v: 596.67, p: "Memadai" },
+        p1: { mapel: "Kimia", v: 365.84, p: "Kurang" }, p2: { mapel: "Biologi", v: 388.50, p: "Kurang" } },
+      { no: 5,  peserta: "T3-26-29-01-1002-0005-4", nisn: "0081166974", nama: "MOHAMMAD FAHRI ATTIYAAH ISMAIL", ttl: "Limboto, 12 Juli 2008",
+        bindo: { v: 411.94, p: "Memadai" }, bing: { v: 555.57, p: "Memadai" }, mat: { v: 453.52, p: "Memadai" },
+        p1: { mapel: "Kimia", v: 467.23, p: "Memadai" }, p2: { mapel: "Biologi", v: 489.66, p: "Memadai" } },
+      { no: 6,  peserta: "T3-26-29-01-1002-0006-3", nisn: "0099957150", nama: "Dhean Rizky Djata", ttl: "Manado, 28 November 2009",
+        bindo: { v: 327.85, p: "Kurang" }, bing: { v: 452.35, p: "Memadai" }, mat: { v: 478.49, p: "Memadai" },
+        p1: { mapel: "Sosiologi", v: 456.09, p: "Memadai" }, p2: { mapel: "Geografi", v: 479.22, p: "Memadai" } },
+      { no: 7,  peserta: "T3-26-29-01-1002-0007-2", nisn: "0095399721", nama: "CAESAR JUSUF PRATAMA", ttl: "Kab. Gorontalo, 3 April 2009",
+        bindo: { v: 582.18, p: "Memadai" }, bing: { v: 726.42, p: "Istimewa" }, mat: { v: 518.75, p: "Memadai" },
+        p1: { mapel: "Kimia", v: 488.17, p: "Memadai" }, p2: { mapel: "Biologi", v: 530.19, p: "Memadai" } },
+      { no: 8,  peserta: "T3-26-29-01-1002-0008-9", nisn: "0098012265", nama: "Wanli Rezlani Lawotjo", ttl: "Pimpi, 7 September 2009",
+        bindo: { v: 485.79, p: "Memadai" }, bing: { v: 530.84, p: "Memadai" }, mat: { v: 478.86, p: "Memadai" },
+        p1: { mapel: "Biologi", v: 395.17, p: "Kurang" }, p2: { mapel: "PPKn", v: 573.36, p: "Memadai" } },
+      { no: 9,  peserta: "T3-26-29-01-1002-0009-8", nisn: "3092253046", nama: "KHAIRUNNISA SALSABILAH LIHAWA", ttl: "Gorontalo, 24 Juli 2009",
+        bindo: { v: 537.88, p: "Memadai" }, bing: { v: 578.74, p: "Memadai" }, mat: { v: 475.29, p: "Memadai" },
+        p1: { mapel: "Matematika Tingkat Lanjut", v: 529.04, p: "Memadai" }, p2: { mapel: "PPKn", v: 605.46, p: "Baik" } },
+      { no: 10, peserta: "T3-26-29-01-1002-0010-7", nisn: "3082499749", nama: "Syauqy Raihan Hasan", ttl: "Gorontalo, 3 Mei 2008",
+        bindo: { v: 538.35, p: "Memadai" }, bing: { v: 655.12, p: "Baik" }, mat: { v: 560.16, p: "Memadai" },
+        p1: { mapel: "Matematika Tingkat Lanjut", v: 380.87, p: "Kurang" }, p2: { mapel: "Sejarah", v: 587.19, p: "Memadai" } },
+      { no: 11, peserta: "T3-26-29-01-1002-0011-6", nisn: "0088568919", nama: "Silvawati Tomomi", ttl: "Lion, 3 September 2008",
+        absent: true, bindo: null, bing: null, mat: null,
+        p1: { mapel: "Sosiologi", v: null, p: null }, p2: { mapel: "Geografi", v: null, p: null } },
+      { no: 12, peserta: "T3-26-29-01-1002-0012-5", nisn: "0095531801", nama: "FAIZA ALYA SYAFIRA IDRUS", ttl: "Kab. Gorontalo, 2 Juni 2009",
+        bindo: { v: 689.53, p: "Baik" }, bing: { v: 693.36, p: "Baik" }, mat: { v: 509.74, p: "Memadai" },
+        p1: { mapel: "Kimia", v: 561.59, p: "Memadai" }, p2: { mapel: "Biologi", v: 577.26, p: "Memadai" } },
+      { no: 13, peserta: "T3-26-29-01-1002-0013-4", nisn: "0093205714", nama: "NAJMA KAMILAH HAMZAH", ttl: "Kab. Gorontalo, 27 Maret 2009",
+        bindo: { v: 626.27, p: "Baik" }, bing: { v: 754.45, p: "Istimewa" }, mat: { v: 526.01, p: "Memadai" },
+        p1: { mapel: "Matematika Tingkat Lanjut", v: 528.58, p: "Memadai" }, p2: { mapel: "PPKn", v: 670.31, p: "Baik" } },
+      { no: 14, peserta: "T3-26-29-01-1002-0014-3", nisn: "0084401779", nama: "Tiska Adam", ttl: "Lion, 8 Mei 2008",
+        bindo: { v: 442.96, p: "Memadai" }, bing: { v: 419.09, p: "Memadai" }, mat: { v: 447.98, p: "Memadai" },
+        p1: { mapel: "Sosiologi", v: 623.04, p: "Baik" }, p2: { mapel: "PPKn", v: 602.45, p: "Baik" } },
+      { no: 15, peserta: "T3-26-29-01-1002-0015-2", nisn: "3085681801", nama: "MUHAMMAD TRISTAN DUNGGIO", ttl: "Gorontalo, 10 Juni 2008",
+        bindo: { v: 503.89, p: "Memadai" }, bing: { v: 582.10, p: "Memadai" }, mat: { v: 468.62, p: "Memadai" },
+        p1: { mapel: "Sosiologi", v: 430.70, p: "Memadai" }, p2: { mapel: "Geografi", v: 507.40, p: "Memadai" } },
+      { no: 16, peserta: "T3-26-29-01-1002-0016-9", nisn: "3081378091", nama: "Zahratul Maimuna Pautina", ttl: "Gorontalo, 14 Agustus 2008",
+        bindo: { v: 619.17, p: "Baik" }, bing: { v: 636.54, p: "Baik" }, mat: { v: 509.64, p: "Memadai" },
+        p1: { mapel: "Kimia", v: 366.29, p: "Kurang" }, p2: { mapel: "Biologi", v: 409.84, p: "Memadai" } },
+      { no: 17, peserta: "T3-26-29-01-1002-0017-8", nisn: "0096752245", nama: "ALJUHAR AHMADINEJAD R. DAUD", ttl: "Kab. Gorontalo, 22 Mei 2009",
+        bindo: { v: 491.34, p: "Memadai" }, bing: { v: 626.61, p: "Baik" }, mat: { v: 437.20, p: "Memadai" },
+        p1: { mapel: "Biologi", v: 560.55, p: "Memadai" }, p2: { mapel: "PPKn", v: 622.85, p: "Baik" } },
+      { no: 18, peserta: "T3-26-29-01-1002-0018-7", nisn: "3096228284", nama: "ALIFA AFRA ACHMAD", ttl: "Gorontalo, 9 Mei 2009",
+        bindo: { v: 393.90, p: "Kurang" }, bing: { v: 443.71, p: "Memadai" }, mat: { v: 464.01, p: "Memadai" },
+        p1: { mapel: "Ekonomi", v: 402.22, p: "Memadai" }, p2: { mapel: "Sosiologi", v: 352.45, p: "Kurang" } },
+      { no: 19, peserta: "T3-26-29-01-1002-0019-6", nisn: "0086252934", nama: "KHAFIFAH S. HANASI", ttl: "Kab. Gorontalo, 6 Desember 2008",
+        bindo: { v: 528.73, p: "Memadai" }, bing: { v: 535.55, p: "Memadai" }, mat: { v: 540.05, p: "Memadai" },
+        p1: { mapel: "Matematika Tingkat Lanjut", v: 388.04, p: "Kurang" }, p2: { mapel: "PPKn", v: 607.97, p: "Baik" } },
+      { no: 20, peserta: "T3-26-29-01-1002-0020-5", nisn: "0098686170", nama: "rezky al'fahrezi kasim", ttl: "Gorontalo, 6 April 2009",
+        bindo: { v: 582.84, p: "Memadai" }, bing: { v: 679.61, p: "Baik" }, mat: { v: 494.31, p: "Memadai" },
+        p1: { mapel: "Fisika", v: 478.15, p: "Memadai" }, p2: { mapel: "PPKn", v: 722.48, p: "Baik" } },
+      { no: 21, peserta: "T3-26-29-01-1002-0021-4", nisn: "0085490490", nama: "SYAHID AHSAN AMAL USMAN", ttl: "Kab. Gorontalo, 11 Desember 2008",
+        bindo: { v: 653.69, p: "Baik" }, bing: { v: 739.08, p: "Istimewa" }, mat: { v: 584.37, p: "Memadai" },
+        p1: { mapel: "Sosiologi", v: 690.38, p: "Baik" }, p2: { mapel: "Geografi", v: 666.21, p: "Baik" } },
+      { no: 22, peserta: "T3-26-29-01-1002-0022-3", nisn: "3083301874", nama: "MOH. ALFIE SYAHRI HUNOWU", ttl: "Gorontalo, 13 September 2008",
+        bindo: { v: 605.93, p: "Baik" }, bing: { v: 652.51, p: "Baik" }, mat: { v: 428.61, p: "Memadai" },
+        p1: { mapel: "Sosiologi", v: 632.61, p: "Baik" }, p2: { mapel: "PPKn", v: 537.58, p: "Memadai" } },
+      { no: 23, peserta: "T3-26-29-01-1002-0023-2", nisn: "0096600354", nama: "Zatyamardika Zahbany Nur", ttl: "Gorontalo, 17 Agustus 2009",
+        bindo: { v: 506.61, p: "Memadai" }, bing: { v: 516.11, p: "Memadai" }, mat: { v: 586.39, p: "Memadai" },
+        p1: { mapel: "Sosiologi", v: 605.43, p: "Baik" }, p2: { mapel: "PPKn", v: 671.56, p: "Baik" } }
+    ];
+
+    /* Official Scoring Scale Metadata */
+    const SCALE_CONFIG = {
+      "2025": { min: 0, max: 100, span: 100, rule: "Kepmen 95/M/2025", label: "Skala 0–100" },
+      "2026": { min: 200, max: 800, span: 600, rule: "Kepmendikdasmen 56/2026", label: "IRT 2PL (200–800)" }
+    };
+
+    function normalizeScore(rawVal, scaleObj) {
+      return Math.max(0, Math.min(100, ((rawVal - scaleObj.min) / scaleObj.span) * 100));
+    }
+
+    /* Subject Metadata Catalog */
+    const SUBJECT_CATALOG = [
+      { id: "Bahasa Indonesia", short: "B. Indonesia", type: "wajib", icon: "book-open" },
+      { id: "Matematika", short: "Matematika", type: "wajib", icon: "sigma" },
+      { id: "Bahasa Inggris", short: "B. Inggris", type: "wajib", icon: "globe" },
+      { id: "Matematika Tingkat Lanjut", short: "Mat. Lanjut", type: "pilihan", icon: "function-square" },
+      { id: "Fisika", short: "Fisika", type: "pilihan", icon: "atom" },
+      { id: "Kimia", short: "Kimia", type: "pilihan", icon: "flask-conical" },
+      { id: "Biologi", short: "Biologi", type: "pilihan", icon: "dna" },
+      { id: "Sosiologi", short: "Sosiologi", type: "pilihan", icon: "users" },
+      { id: "Geografi", short: "Geografi", type: "pilihan", icon: "map" },
+      { id: "Ekonomi", short: "Ekonomi", type: "pilihan", icon: "trending-up" },
+      { id: "PPKn", short: "PPKn", fullName: "Pendidikan Pancasila & Kewarganegaraan", type: "pilihan", icon: "shield-check" },
+      { id: "Sejarah", short: "Sejarah", type: "pilihan", icon: "landmark" },
+      { id: "Bahasa Indonesia Tingkat Lanjut", short: "B. Indo Lanjut", type: "pilihan", icon: "feather" }
+    ];
+
+    /* ========================================================================
+       2. STATISTICAL AGGREGATION & RANKING ENGINE
+       ======================================================================== */
+    function computeCohortStats(dataset, yearKey) {
+      const scale = SCALE_CONFIG[yearKey];
+      const map = {};
+      const addEntry = (subj, entry) => {
+        if (!entry || entry.v === null || entry.v === undefined) return;
+        if (!map[subj]) map[subj] = [];
+        map[subj].push({
+          raw: entry.v,
+          norm: normalizeScore(entry.v, scale),
+          pred: entry.p
+        });
+      };
+
+      dataset.forEach(st => {
+        if (st.absent) return;
+        addEntry("Bahasa Indonesia", st.bindo);
+        addEntry("Matematika", st.mat);
+        addEntry("Bahasa Inggris", st.bing);
+        if (st.p1) addEntry(st.p1.mapel, st.p1);
+        if (st.p2) addEntry(st.p2.mapel, st.p2);
+      });
+
+      const stats = {};
+      Object.keys(map).forEach(subj => {
+        const arr = map[subj];
+        const n = arr.length;
+        const avgRaw = arr.reduce((a, b) => a + b.raw, 0) / n;
+        const avgNorm = arr.reduce((a, b) => a + b.norm, 0) / n;
+        const minRaw = Math.min(...arr.map(x => x.raw));
+        const maxRaw = Math.max(...arr.map(x => x.raw));
+        const pred = { Istimewa: 0, Baik: 0, Memadai: 0, Kurang: 0 };
+        arr.forEach(x => { if (pred[x.pred] !== undefined) pred[x.pred]++; });
+        const competentPct = ((pred.Istimewa + pred.Baik + pred.Memadai) / n) * 100;
+        const highPct = ((pred.Istimewa + pred.Baik) / n) * 100;
+
+        stats[subj] = { n, avgRaw, avgNorm, minRaw, maxRaw, pred, competentPct, highPct };
+      });
+      return stats;
+    }
+
+    function computeOverallPredicates(dataset) {
+      const counts = { Istimewa: 0, Baik: 0, Memadai: 0, Kurang: 0, total: 0 };
+      const push = (e) => {
+        if (e && e.p && counts[e.p] !== undefined) {
+          counts[e.p]++;
+          counts.total++;
+        }
+      };
+      dataset.forEach(st => {
+        if (st.absent) return;
+        push(st.bindo); push(st.mat); push(st.bing); push(st.p1); push(st.p2);
+      });
+      return counts;
+    }
+
+    function getStudentMetricScore(st, criteria) {
+      if (st.absent) return null;
+      if (criteria === "all5") {
+        return (st.bindo.v + st.mat.v + st.bing.v + st.p1.v + st.p2.v) / 5;
+      }
+      if (criteria === "wajib") {
+        return (st.bindo.v + st.mat.v + st.bing.v) / 3;
+      }
+      if (criteria === "Bahasa Indonesia") return st.bindo.v;
+      if (criteria === "Matematika") return st.mat.v;
+      if (criteria === "Bahasa Inggris") return st.bing.v;
+      return (st.bindo.v + st.mat.v + st.bing.v + st.p1.v + st.p2.v) / 5;
+    }
+
+    function getRankedStudents(yearKey, criteria = "all5") {
+      const dataset = yearKey === "2026" ? DATA_2026 : DATA_2025;
+      const scale = SCALE_CONFIG[yearKey];
+      const active = dataset
+        .filter(st => !st.absent)
+        .map(st => {
+          const score = getStudentMetricScore(st, criteria);
+          const normScore = normalizeScore(score, scale);
+          const avgAll5 = (st.bindo.v + st.mat.v + st.bing.v + st.p1.v + st.p2.v) / 5;
+          const preds = [st.bindo.p, st.mat.p, st.bing.p, st.p1.p, st.p2.p];
+          const unggulCount = preds.filter(p => p === "Istimewa" || p === "Baik").length;
+          return { ...st, score, normScore, avgAll5, unggulCount };
+        })
+        .sort((a, b) => b.score - a.score || b.avgAll5 - a.avgAll5);
+
+      const topScore = active.length ? active[0].score : 0;
+      return active.map((st, idx) => ({
+        ...st,
+        rank: idx + 1,
+        activeTotal: active.length,
+        gapFromFirst: st.score - topScore
+      }));
+    }
+
+    function getRankBadgeHTML(rank, size = "md") {
+      if (!rank) return `<span class="text-xs font-bold text-slate-400">—</span>`;
+      const dim = size === "lg" ? "w-11 h-11 text-base" : size === "sm" ? "w-7 h-7 text-xs rounded-lg" : "w-9 h-9 text-sm";
+      if (rank === 1) return `<span class="medal-3d medal-gold ${dim}" title="Peringkat 1">1</span>`;
+      if (rank === 2) return `<span class="medal-3d medal-silver ${dim}" title="Peringkat 2">2</span>`;
+      if (rank === 3) return `<span class="medal-3d medal-bronze ${dim}" title="Peringkat 3">3</span>`;
+      return `<span class="inline-flex items-center justify-center ${dim} rounded-xl bg-white/75 border border-white font-bold text-slate-700 shadow-sm">#${rank}</span>`;
+    }
+
+    const STATS_2025 = computeCohortStats(DATA_2025, "2025");
+    const STATS_2026 = computeCohortStats(DATA_2026, "2026");
+    const OVERALL_PRED_2025 = computeOverallPredicates(DATA_2025);
+    const OVERALL_PRED_2026 = computeOverallPredicates(DATA_2026);
+
+    const COMBINED_SUBJECTS = SUBJECT_CATALOG.map(meta => {
+      const s25 = STATS_2025[meta.id] || null;
+      const s26 = STATS_2026[meta.id] || null;
+      const isCommon = Boolean(s25 && s26);
+      const deltaNorm = isCommon ? +(s26.avgNorm - s25.avgNorm).toFixed(2) : null;
+      const deltaComp = isCommon ? +(s26.competentPct - s25.competentPct).toFixed(1) : null;
+      return { ...meta, s25, s26, isCommon, deltaNorm, deltaComp };
+    });
+
+    /* ========================================================================
+       3. KPI EXECUTIVE CARDS RENDERER (3D TILT + GLARE)
+       ======================================================================== */
+    function renderKPICards() {
+      const active25 = DATA_2025.filter(s => !s.absent).length;
+      const active26 = DATA_2026.filter(s => !s.absent).length;
+
+      const wajibNames = ["Bahasa Indonesia", "Matematika", "Bahasa Inggris"];
+      const avgWajib25 = wajibNames.reduce((acc, k) => acc + STATS_2025[k].avgNorm, 0) / 3;
+      const avgWajib26 = wajibNames.reduce((acc, k) => acc + STATS_2026[k].avgNorm, 0) / 3;
+      const avgWajibRaw26 = wajibNames.reduce((acc, k) => acc + STATS_2026[k].avgRaw, 0) / 3;
+      const deltaWajib = avgWajib26 - avgWajib25;
+
+      const comp25 = ((OVERALL_PRED_2025.Istimewa + OVERALL_PRED_2025.Baik + OVERALL_PRED_2025.Memadai) / OVERALL_PRED_2025.total) * 100;
+      const comp26 = ((OVERALL_PRED_2026.Istimewa + OVERALL_PRED_2026.Baik + OVERALL_PRED_2026.Memadai) / OVERALL_PRED_2026.total) * 100;
+      const deltaComp = comp26 - comp25;
+
+      const commonSorted = COMBINED_SUBJECTS.filter(s => s.isCommon).sort((a, b) => b.deltaNorm - a.deltaNorm);
+      const topRiser = commonSorted[0];
+
+      const cards = [
+        {
+          label: "Total Peserta Aktif",
+          icon: "users",
+          accent: "from-teal-500 to-emerald-500",
+          value: `${active26} Siswa`,
+          sub: `Naik dari ${active25} siswa di 2025 (+${(((active26 - active25) / active25) * 100).toFixed(0)}%)`,
+          badge: "+10 Aktif",
+          badgeColor: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30"
+        },
+        {
+          label: "Rerata Indeks Mapel Wajib",
+          icon: "trending-up",
+          accent: "from-sky-500 to-indigo-500",
+          value: `${avgWajib26.toFixed(1)}`,
+          sub: `2025: ${avgWajib25.toFixed(1)} (0–100) • 2026: ${avgWajibRaw26.toFixed(1)} IRT`,
+          badge: `${deltaWajib >= 0 ? "+" : ""}${deltaWajib.toFixed(1)} pt`,
+          badgeColor: deltaWajib >= 0 ? "bg-emerald-500/15 text-emerald-700 border-emerald-500/30" : "bg-rose-500/15 text-rose-700 border-rose-500/30"
+        },
+        {
+          label: "Tingkat Kompeten (≥ Memadai)",
+          icon: "shield-check",
+          accent: "from-emerald-500 to-teal-500",
+          value: `${comp26.toFixed(1)}%`,
+          sub: `Melonjak dari ${comp25.toFixed(1)}% (2025) di seluruh mapel`,
+          badge: `+${deltaComp.toFixed(1)}%`,
+          badgeColor: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30"
+        },
+        {
+          label: "Lonjakan Tertinggi (2025→2026)",
+          icon: "rocket",
+          accent: "from-amber-500 to-orange-500",
+          value: topRiser.short,
+          sub: `Indeks ${topRiser.s25.avgNorm.toFixed(1)} → ${topRiser.s26.avgNorm.toFixed(1)} (IRT ${topRiser.s26.avgRaw.toFixed(1)})`,
+          badge: `+${topRiser.deltaNorm.toFixed(1)} pt`,
+          badgeColor: "bg-amber-500/15 text-amber-700 border-amber-500/30"
+        }
+      ];
+
+      document.getElementById("kpiGrid").innerHTML = cards.map((c, idx) => `
+        <div class="tilt-3d glass-panel glass-panel-hover glass-sheen rounded-3xl p-5 animate-reveal" style="animation-delay: ${idx * 75}ms">
+          <div class="glare-overlay"></div>
+          <div class="flex items-start justify-between gap-3 mb-3 depth-mid">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br ${c.accent} text-white flex items-center justify-center shadow-lg shadow-slate-900/10">
+              <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${c.badgeColor} tabular-nums">
+              ${c.badge}
+            </span>
+          </div>
+          <div class="text-xs font-semibold text-slate-500 mb-1 depth-mid">${c.label}</div>
+          <div class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-slate-900 tabular-nums leading-tight depth-pop">${c.value}</div>
+          <div class="text-[11px] text-slate-600 mt-1.5 leading-snug depth-mid">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    /* ========================================================================
+       4. CHARTS ENGINE (CHART.JS 4 + CUSTOM 3D EXTRUDED LIQUID GLASS PLUGIN)
+       ======================================================================== */
+    const chart3DEffectPlugin = {
+      id: "chart3DEffectPlugin",
+      beforeDatasetsDraw(chart) {
+        const type = chart.config.type;
+        if (type === "doughnut" || type === "radar") {
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.shadowColor = type === "doughnut" ? "rgba(15, 23, 42, 0.24)" : "rgba(13, 148, 136, 0.25)";
+          ctx.shadowBlur = type === "doughnut" ? 20 : 14;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = type === "doughnut" ? 11 : 7;
+        }
+      },
+      afterDatasetsDraw(chart) {
+        const type = chart.config.type;
+        const ctx = chart.ctx;
+
+        if (type === "doughnut" || type === "radar") {
+          ctx.restore();
+          if (type === "doughnut" && chart.chartArea) {
+            const meta = chart.getDatasetMeta(0);
+            if (meta && meta.data && meta.data.length > 0) {
+              const arc = meta.data[0];
+              if (arc && arc.outerRadius) {
+                ctx.save();
+                const grad = ctx.createLinearGradient(arc.x, arc.y - arc.outerRadius, arc.x, arc.y + arc.outerRadius);
+                grad.addColorStop(0, "rgba(255, 255, 255, 0.34)");
+                grad.addColorStop(0.45, "rgba(255, 255, 255, 0.04)");
+                grad.addColorStop(1, "rgba(15, 23, 42, 0.08)");
+                ctx.beginPath();
+                ctx.arc(arc.x, arc.y, arc.outerRadius, 0, Math.PI * 2);
+                ctx.arc(arc.x, arc.y, Math.max(0, arc.innerRadius - 12), 0, Math.PI * 2, true);
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.restore();
+              }
+            }
+          }
+          return;
+        }
+
+        if (type !== "bar") return;
+
+        const isHorizontal = chart.options && chart.options.indexAxis === "y";
+        const isStacked = Boolean(chart.options?.scales?.x?.stacked || chart.options?.scales?.y?.stacked);
+
+        ctx.save();
+        chart.data.datasets.forEach((ds, dsIdx) => {
+          const meta = chart.getDatasetMeta(dsIdx);
+          if (!meta || meta.hidden) return;
+
+          meta.data.forEach((el, idx) => {
+            const rawVal = ds.data[idx];
+            if (rawVal === null || rawVal === undefined || el.skip) return;
+
+            if (!isHorizontal) {
+              // VERTICAL 3D EXTRUDED GLASS PRISM BARS
+              const { x, y, base, width } = el.getProps(["x", "y", "base", "width"], false);
+              const left = x - width / 2;
+              const right = x + width / 2;
+              const top = Math.min(y, base);
+              const bottom = Math.max(y, base);
+              const h = bottom - top;
+              if (h < 2 || width < 4) return;
+
+              const dx = Math.min(8, width * 0.28);
+              const dy = Math.min(6, width * 0.22);
+
+              // 3D Right Extruded Side Face
+              ctx.beginPath();
+              ctx.moveTo(right, top);
+              ctx.lineTo(right + dx, top - dy);
+              ctx.lineTo(right + dx, bottom - dy);
+              ctx.lineTo(right, bottom);
+              ctx.closePath();
+              ctx.fillStyle = dsIdx === 0 ? "rgba(55, 48, 163, 0.26)" : "rgba(15, 118, 110, 0.26)";
+              ctx.fill();
+              ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+
+              // 3D Top Gloss Cap Face
+              ctx.beginPath();
+              ctx.moveTo(left, top);
+              ctx.lineTo(left + dx, top - dy);
+              ctx.lineTo(right + dx, top - dy);
+              ctx.lineTo(right, top);
+              ctx.closePath();
+              ctx.fillStyle = "rgba(255, 255, 255, 0.62)";
+              ctx.fill();
+              ctx.strokeStyle = "rgba(255, 255, 255, 0.82)";
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+
+              // Front Specular Liquid Glass Reflection Stripe
+              const shineW = Math.max(3, width * 0.28);
+              const shineGrad = ctx.createLinearGradient(left, top, left + shineW, bottom);
+              shineGrad.addColorStop(0, "rgba(255, 255, 255, 0.55)");
+              shineGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.14)");
+              shineGrad.addColorStop(1, "rgba(255, 255, 255, 0.0)");
+              ctx.fillStyle = shineGrad;
+              ctx.fillRect(left + 2, top + 2, shineW, Math.max(0, h - 4));
+            } else {
+              // HORIZONTAL 3D EXTRUDED / CYLINDRICAL BARS
+              const { x, y, base, height } = el.getProps(["x", "y", "base", "height"], false);
+              const left = Math.min(x, base);
+              const right = Math.max(x, base);
+              const top = y - height / 2;
+              const bottom = y + height / 2;
+              const w = right - left;
+              if (w < 2 || height < 4) return;
+
+              const glossH = Math.max(2, height * 0.42);
+              const hGrad = ctx.createLinearGradient(left, top, left, top + glossH);
+              hGrad.addColorStop(0, "rgba(255, 255, 255, 0.52)");
+              hGrad.addColorStop(1, "rgba(255, 255, 255, 0.04)");
+              ctx.fillStyle = hGrad;
+              ctx.fillRect(left + 1, top + 1, Math.max(0, w - 2), glossH);
+
+              ctx.fillStyle = "rgba(15, 23, 42, 0.12)";
+              ctx.fillRect(left + 1, bottom - 2.5, Math.max(0, w - 2), 2.5);
+
+              if (!isStacked) {
+                const dx = 5;
+                const dy = 4;
+                ctx.beginPath();
+                ctx.moveTo(left, top);
+                ctx.lineTo(left + dx, top - dy);
+                ctx.lineTo(right + dx, top - dy);
+                ctx.lineTo(right, top);
+                ctx.closePath();
+                ctx.fillStyle = "rgba(255, 255, 255, 0.56)";
+                ctx.fill();
+
+                const endX = x >= base ? right : left;
+                ctx.beginPath();
+                ctx.moveTo(endX, top);
+                ctx.lineTo(endX + dx, top - dy);
+                ctx.lineTo(endX + dx, bottom - dy);
+                ctx.lineTo(endX, bottom);
+                ctx.closePath();
+                ctx.fillStyle = rawVal >= 0 ? "rgba(5, 150, 105, 0.30)" : "rgba(190, 18, 60, 0.28)";
+                ctx.fill();
+              }
+            }
+          });
+        });
+        ctx.restore();
+      }
+    };
+
+    if (typeof Chart !== "undefined") {
+      Chart.register(chart3DEffectPlugin);
+    }
+
+    let mainChart = null;
+    let radarChart = null;
+    let deltaChart = null;
+    let overallPredChart = null;
+    let predStackedChart = null;
+    let popularityChart = null;
+
+    let currentCategory = "common";
+    let currentMetric = "score";
+    let currentPredYear = "both";
+
+    function getChartColors() {
+      return {
+        text: "#334155",
+        grid: "rgba(148, 163, 184, 0.22)",
+        tooltipBg: "rgba(255, 255, 255, 0.96)",
+        tooltipText: "#0f172a",
+        tooltipBorder: "rgba(203, 213, 225, 0.9)"
+      };
+    }
+
+    function createBarGradient(ctx, colorTop, colorBottom) {
+      const g = ctx.createLinearGradient(0, 0, 0, 380);
+      g.addColorStop(0, colorTop);
+      g.addColorStop(1, colorBottom);
+      return g;
+    }
+
+    function renderMainChart() {
+      const canvas = document.getElementById("mainComparisonChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const theme = getChartColors();
+
+      let filtered = COMBINED_SUBJECTS;
+      if (currentCategory === "common") filtered = COMBINED_SUBJECTS.filter(s => s.isCommon);
+      else if (currentCategory === "wajib") filtered = COMBINED_SUBJECTS.filter(s => s.type === "wajib");
+      else if (currentCategory === "pilihan") filtered = COMBINED_SUBJECTS.filter(s => s.type === "pilihan" && s.isCommon);
+
+      const labels = filtered.map(s => s.short);
+      const getVal = (stat) => {
+        if (!stat) return null;
+        if (currentMetric === "score") return +stat.avgNorm.toFixed(2);
+        if (currentMetric === "competent") return +stat.competentPct.toFixed(1);
+        return +stat.highPct.toFixed(1);
+      };
+
+      const data25 = filtered.map(s => getVal(s.s25));
+      const data26 = filtered.map(s => getVal(s.s26));
+
+      const subtitleMap = {
+        score: "Indeks Rata-rata Ternormalisasi (2025: skala 0–100; 2026: ((IRT − 200) ÷ 600) × 100). Arahkan kursor untuk melihat skor asli.",
+        competent: "Persentase siswa yang mencapai predikat Memadai, Baik, atau Istimewa (lintas sistem skala).",
+        high: "Persentase siswa dengan capaian predikat unggul (Baik + Istimewa)."
+      };
+      document.getElementById("mainChartSubtitle").textContent = subtitleMap[currentMetric];
+
+      if (mainChart) mainChart.destroy();
+      mainChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "TKA 2025 (Skala 0–100)",
+              data: data25,
+              backgroundColor: createBarGradient(ctx, "rgba(99, 102, 241, 0.90)", "rgba(56, 189, 248, 0.50)"),
+              borderColor: "rgba(99, 102, 241, 1)",
+              borderWidth: 1.5,
+              borderRadius: { topLeft: 8, topRight: 8 },
+              borderSkipped: false,
+              barPercentage: 0.78,
+              categoryPercentage: 0.70
+            },
+            {
+              label: "TKA 2026 (IRT 200–800 → Indeks)",
+              data: data26,
+              backgroundColor: createBarGradient(ctx, "rgba(13, 148, 136, 0.92)", "rgba(45, 212, 191, 0.52)"),
+              borderColor: "rgba(13, 148, 136, 1)",
+              borderWidth: 1.5,
+              borderRadius: { topLeft: 8, topRight: 8 },
+              borderSkipped: false,
+              barPercentage: 0.78,
+              categoryPercentage: 0.70
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 14, right: 14 } },
+          animation: {
+            duration: 1100,
+            easing: "easeOutQuart",
+            delay: (context) => context.type === "data" && context.mode === "default" ? context.dataIndex * 55 + context.datasetIndex * 110 : 0
+          },
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: {
+              position: "top",
+              align: "end",
+              labels: { color: theme.text, usePointStyle: true, pointStyle: "rectRounded", padding: 16, font: { family: "Plus Jakarta Sans", weight: "600", size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: theme.tooltipBg,
+              titleColor: theme.tooltipText,
+              bodyColor: theme.tooltipText,
+              borderColor: theme.tooltipBorder,
+              borderWidth: 1,
+              padding: 14,
+              cornerRadius: 16,
+              callbacks: {
+                title: (items) => filtered[items[0].dataIndex].fullName || filtered[items[0].dataIndex].id,
+                label: (item) => {
+                  const sub = filtered[item.dataIndex];
+                  const is25 = item.datasetIndex === 0;
+                  const stat = is25 ? sub.s25 : sub.s26;
+                  if (!stat) return `${is25 ? "2025" : "2026"}: Tidak ada peserta`;
+                  if (currentMetric === "score") {
+                    const rawStr = is25 ? `${stat.avgRaw.toFixed(2)} (0–100)` : `${stat.avgRaw.toFixed(2)} IRT (200–800)`;
+                    return `${is25 ? "2025" : "2026"}: Indeks ${stat.avgNorm.toFixed(2)} | Asli: ${rawStr} (n=${stat.n})`;
+                  }
+                  const val = currentMetric === "competent" ? stat.competentPct : stat.highPct;
+                  return `${is25 ? "2025" : "2026"}: ${val.toFixed(1)}% (n=${stat.n})`;
+                },
+                afterBody: (items) => {
+                  const sub = filtered[items[0].dataIndex];
+                  if (!sub.isCommon) return "\n• Hanya muncul pada salah satu angkatan.";
+                  if (currentMetric === "score") {
+                    const sign = sub.deltaNorm >= 0 ? "+" : "";
+                    return `\nSelisih Indeks: ${sign}${sub.deltaNorm.toFixed(2)} poin`;
+                  }
+                  const d = currentMetric === "competent" ? sub.deltaComp : (sub.s26.highPct - sub.s25.highPct);
+                  return `\nPerubahan: ${d >= 0 ? "+" : ""}${d.toFixed(1)}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: theme.text, font: { family: "Plus Jakarta Sans", weight: "600", size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: theme.grid, drawBorder: false },
+              ticks: {
+                color: theme.text,
+                font: { size: 11 },
+                callback: (v) => currentMetric === "score" ? v : `${v}%`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderRadarChart() {
+      const canvas = document.getElementById("radarChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const theme = getChartColors();
+
+      const focusIds = ["Bahasa Indonesia", "Matematika", "Bahasa Inggris", "Kimia", "Biologi", "Matematika Tingkat Lanjut", "Sosiologi"];
+      const items = focusIds.map(id => COMBINED_SUBJECTS.find(s => s.id === id));
+
+      if (radarChart) radarChart.destroy();
+      radarChart = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: items.map(i => i.short),
+          datasets: [
+            {
+              label: "TKA 2025",
+              data: items.map(i => +i.s25.avgNorm.toFixed(2)),
+              backgroundColor: "rgba(99, 102, 241, 0.22)",
+              borderColor: "rgba(99, 102, 241, 0.95)",
+              borderWidth: 2.5,
+              pointBackgroundColor: "#6366f1",
+              pointBorderColor: "#ffffff",
+              pointRadius: 4.5,
+              pointHoverRadius: 6.5
+            },
+            {
+              label: "TKA 2026 (Indeks)",
+              data: items.map(i => +i.s26.avgNorm.toFixed(2)),
+              backgroundColor: "rgba(20, 184, 166, 0.26)",
+              borderColor: "rgba(13, 148, 136, 0.98)",
+              borderWidth: 2.5,
+              pointBackgroundColor: "#0d9488",
+              pointBorderColor: "#ffffff",
+              pointRadius: 4.5,
+              pointHoverRadius: 6.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 1200, easing: "easeOutElastic" },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: theme.text, usePointStyle: true, padding: 16, font: { weight: "600", size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: theme.tooltipBg,
+              titleColor: theme.tooltipText,
+              bodyColor: theme.tooltipText,
+              borderColor: theme.tooltipBorder,
+              borderWidth: 1,
+              cornerRadius: 14,
+              padding: 12
+            }
+          },
+          scales: {
+            r: {
+              min: 0,
+              max: 85,
+              ticks: { stepSize: 20, backdropColor: "transparent", color: theme.text, font: { size: 10 } },
+              grid: { color: theme.grid },
+              angleLines: { color: theme.grid },
+              pointLabels: { color: theme.text, font: { family: "Plus Jakarta Sans", weight: "700", size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDeltaChart() {
+      const canvas = document.getElementById("deltaChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const theme = getChartColors();
+
+      const common = COMBINED_SUBJECTS.filter(s => s.isCommon).sort((a, b) => b.deltaNorm - a.deltaNorm);
+
+      if (deltaChart) deltaChart.destroy();
+      deltaChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: common.map(s => s.short),
+          datasets: [{
+            label: "Perubahan Indeks (2025 → 2026)",
+            data: common.map(s => s.deltaNorm),
+            backgroundColor: common.map(s => s.deltaNorm >= 0 ? "rgba(16, 185, 129, 0.85)" : "rgba(244, 63, 94, 0.82)"),
+            borderColor: common.map(s => s.deltaNorm >= 0 ? "#059669" : "#e11d48"),
+            borderWidth: 1.2,
+            borderRadius: 8,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 8, right: 12 } },
+          animation: {
+            duration: 1100,
+            easing: "easeOutQuart",
+            delay: (c) => c.type === "data" ? c.dataIndex * 60 : 0
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: theme.tooltipBg,
+              titleColor: theme.tooltipText,
+              bodyColor: theme.tooltipText,
+              borderColor: theme.tooltipBorder,
+              borderWidth: 1,
+              cornerRadius: 14,
+              padding: 12,
+              callbacks: {
+                label: (item) => {
+                  const s = common[item.dataIndex];
+                  const sign = s.deltaNorm >= 0 ? "+" : "";
+                  return `Delta: ${sign}${s.deltaNorm.toFixed(2)} poin (${s.s25.avgNorm.toFixed(1)} → ${s.s26.avgNorm.toFixed(1)})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: theme.grid },
+              ticks: { color: theme.text, callback: (v) => (v > 0 ? `+${v}` : v) }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: theme.text, font: { family: "Plus Jakarta Sans", weight: "600", size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderOverallPredicateChart() {
+      const canvas = document.getElementById("overallPredicateChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const theme = getChartColors();
+
+      const cats = ["Istimewa", "Baik", "Memadai", "Kurang"];
+      const colors = ["#10b981", "#0ea5e9", "#f59e0b", "#f43f5e"];
+
+      const pct25 = cats.map(c => +((OVERALL_PRED_2025[c] / OVERALL_PRED_2025.total) * 100).toFixed(1));
+      const pct26 = cats.map(c => +((OVERALL_PRED_2026[c] / OVERALL_PRED_2026.total) * 100).toFixed(1));
+
+      if (overallPredChart) overallPredChart.destroy();
+      overallPredChart = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: cats,
+          datasets: [
+            {
+              label: "TKA 2026 (Lingkar Luar)",
+              data: pct26,
+              backgroundColor: colors,
+              borderColor: "rgba(255,255,255,0.85)",
+              borderWidth: 2,
+              hoverOffset: 8
+            },
+            {
+              label: "TKA 2025 (Lingkar Dalam)",
+              data: pct25,
+              backgroundColor: colors.map(c => c + "b8"),
+              borderColor: "rgba(255,255,255,0.85)",
+              borderWidth: 2,
+              hoverOffset: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "42%",
+          animation: { duration: 1200, animateRotate: true, animateScale: true },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: theme.text, usePointStyle: true, padding: 14, font: { weight: "600", size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: theme.tooltipBg,
+              titleColor: theme.tooltipText,
+              bodyColor: theme.tooltipText,
+              borderColor: theme.tooltipBorder,
+              borderWidth: 1,
+              cornerRadius: 14,
+              callbacks: {
+                label: (item) => {
+                  const yr = item.datasetIndex === 0 ? "2026" : "2025";
+                  const rawCnt = yr === "2026" ? OVERALL_PRED_2026[item.label] : OVERALL_PRED_2025[item.label];
+                  return `TKA ${yr} • ${item.label}: ${item.parsed}% (${rawCnt} entri)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const pillWrap = document.getElementById("predicateSummaryPills");
+      const badgeColors = [
+        "bg-emerald-500/12 text-emerald-700 border-emerald-500/25",
+        "bg-sky-500/12 text-sky-700 border-sky-500/25",
+        "bg-amber-500/12 text-amber-700 border-amber-500/25",
+        "bg-rose-500/12 text-rose-700 border-rose-500/25"
+      ];
+      pillWrap.innerHTML = cats.map((c, i) => `
+        <div class="tilt-3d rounded-2xl border ${badgeColors[i]} px-3 py-2.5 text-xs shadow-sm relative overflow-hidden">
+          <div class="glare-overlay"></div>
+          <div class="font-bold depth-mid">${c}</div>
+          <div class="tabular-nums mt-0.5 text-[11px] opacity-90 depth-pop">
+            2025: <strong>${pct25[i]}%</strong> → 2026: <strong>${pct26[i]}%</strong>
+          </div>
+        </div>
+      `).join("");
+      attach3DTiltToElements();
+    }
+
+    function renderPredicateStackedChart() {
+      const canvas = document.getElementById("predicateStackedChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const theme = getChartColors();
+
+      const common = COMBINED_SUBJECTS.filter(s => s.isCommon);
+      const labels = [];
+      const rows = [];
+
+      common.forEach(s => {
+        if (currentPredYear === "both" || currentPredYear === "2025") {
+          labels.push(`${s.short} (25)`);
+          rows.push(s.s25);
+        }
+        if (currentPredYear === "both" || currentPredYear === "2026") {
+          labels.push(`${s.short} (26)`);
+          rows.push(s.s26);
+        }
+      });
+
+      const toPct = (stat, key) => +((stat.pred[key] / stat.n) * 100).toFixed(1);
+
+      if (predStackedChart) predStackedChart.destroy();
+      predStackedChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            { label: "Istimewa", data: rows.map(r => toPct(r, "Istimewa")), backgroundColor: "#10b981", borderRadius: 4 },
+            { label: "Baik", data: rows.map(r => toPct(r, "Baik")), backgroundColor: "#0ea5e9", borderRadius: 4 },
+            { label: "Memadai", data: rows.map(r => toPct(r, "Memadai")), backgroundColor: "#f59e0b", borderRadius: 4 },
+            { label: "Kurang", data: rows.map(r => toPct(r, "Kurang")), backgroundColor: "#f43f5e", borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 950, easing: "easeOutQuart" },
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { color: theme.text, usePointStyle: true, padding: 12, font: { weight: "600", size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: theme.tooltipBg,
+              titleColor: theme.tooltipText,
+              bodyColor: theme.tooltipText,
+              borderColor: theme.tooltipBorder,
+              borderWidth: 1,
+              cornerRadius: 12,
+              callbacks: {
+                label: (item) => `${item.dataset.label}: ${item.parsed.x}%`
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, max: 100, grid: { color: theme.grid }, ticks: { color: theme.text, callback: v => `${v}%` } },
+            y: { stacked: true, grid: { display: false }, ticks: { color: theme.text, font: { size: 10.5, weight: "600" } } }
+          }
+        }
+      });
+    }
+
+    function renderPopularityChart() {
+      const canvas = document.getElementById("popularityChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const theme = getChartColors();
+
+      const electives = COMBINED_SUBJECTS.filter(s => s.type === "pilihan");
+
+      if (popularityChart) popularityChart.destroy();
+      popularityChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: electives.map(s => s.short),
+          datasets: [
+            {
+              label: "Peminat 2025 (dari 12 siswa)",
+              data: electives.map(s => s.s25 ? s.s25.n : 0),
+              backgroundColor: "rgba(99, 102, 241, 0.80)",
+              borderRadius: 8
+            },
+            {
+              label: "Peminat 2026 (dari 22 siswa aktif)",
+              data: electives.map(s => s.s26 ? s.s26.n : 0),
+              backgroundColor: "rgba(13, 148, 136, 0.86)",
+              borderRadius: 8
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 14, right: 12 } },
+          animation: { duration: 1000, easing: "easeOutQuart" },
+          plugins: {
+            legend: { position: "top", align: "end", labels: { color: theme.text, usePointStyle: true, font: { weight: "600", size: 12 } } },
+            tooltip: {
+              backgroundColor: theme.tooltipBg,
+              titleColor: theme.tooltipText,
+              bodyColor: theme.tooltipText,
+              borderColor: theme.tooltipBorder,
+              borderWidth: 1,
+              cornerRadius: 12
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: theme.text, font: { size: 11, weight: "600" } } },
+            y: { beginAtZero: true, grid: { color: theme.grid }, ticks: { color: theme.text, stepSize: 2 } }
+          }
+        }
+      });
+    }
+
+    /* ========================================================================
+       5. DYNAMIC EXECUTIVE INSIGHTS ENGINE
+       ======================================================================== */
+    function renderInsights() {
+      const bing25 = STATS_2025["Bahasa Inggris"];
+      const bing26 = STATS_2026["Bahasa Inggris"];
+      const mat25 = STATS_2025["Matematika"];
+      const mat26 = STATS_2026["Matematika"];
+      const bindo25 = STATS_2025["Bahasa Indonesia"];
+      const bindo26 = STATS_2026["Bahasa Indonesia"];
+      const kimia26 = STATS_2026["Kimia"];
+      const matlan26 = STATS_2026["Matematika Tingkat Lanjut"];
+
+      const kurang25 = ((OVERALL_PRED_2025.Kurang / OVERALL_PRED_2025.total) * 100).toFixed(1);
+      const kurang26 = ((OVERALL_PRED_2026.Kurang / OVERALL_PRED_2026.total) * 100).toFixed(1);
+
+      const items = [
+        {
+          tone: "emerald",
+          icon: "rocket",
+          title: "Terobosan Besar pada Bahasa Inggris & Matematika Wajib",
+          body: `Bahasa Inggris mencatat lompatan paling menonjol: indeks naik dari <strong>${bing25.avgNorm.toFixed(1)}</strong> (2025) menjadi <strong>${bing26.avgNorm.toFixed(1)}</strong> (IRT ${bing26.avgRaw.toFixed(1)}) dengan <strong>100% siswa mencapai ≥ Memadai</strong> (3 siswa Istimewa). Matematika Wajib juga melesat dari <strong>${mat25.avgNorm.toFixed(1)}</strong> ke <strong>${mat26.avgNorm.toFixed(1)}</strong> (IRT ${mat26.avgRaw.toFixed(1)}) tanpa satu pun predikat Kurang.`
+        },
+        {
+          tone: "sky",
+          icon: "shield-check",
+          title: "Penurunan Drastis Predikat 'Kurang' (26,7% → 9,1%)",
+          body: `Secara lintas skala, pemerataan kualitas belajar meningkat pesat. Proporsi nilai berkategori <strong>Kurang</strong> menyusut tajam dari <strong>${kurang25}%</strong> (16/60 entri pada 2025) menjadi hanya <strong>${kurang26}%</strong> (10/110 entri pada 2026), membuktikan penguatan standar minimum kelas.`
+        },
+        {
+          tone: "amber",
+          icon: "alert-triangle",
+          title: "Perlu Penguatan Kembali pada Bahasa Indonesia & Mapel Eksakta Pilihan",
+          body: `Indeks Bahasa Indonesia sedikit melandai dari <strong>${bindo25.avgNorm.toFixed(1)}</strong> (5 siswa Istimewa di 2025) ke <strong>${bindo26.avgNorm.toFixed(1)}</strong> (IRT ${bindo26.avgRaw.toFixed(1)}, 0 Istimewa di 2026). Selain itu, konsentrasi predikat <em>Kurang</em> di 2026 paling banyak berada di <strong>Kimia (${kimia26.pred.Kurang}/${kimia26.n})</strong>, <strong>Matematika Lanjut (${matlan26.pred.Kurang}/${matlan26.n})</strong>, dan <strong>Biologi (2/8)</strong>.`
+        },
+        {
+          tone: "indigo",
+          icon: "compass",
+          title: "Tren Peminatan Baru 2026: Dominasi PPKn & Sosiologi",
+          body: `Di tahun 2026 muncul peminatan tinggi pada <strong>PPKn (9 siswa, IRT 623.78 — 77,8% Baik)</strong> dan <strong>Sosiologi (7 siswa, IRT 541.53)</strong> serta 1 peserta Sejarah, sedangkan Bahasa Indonesia Tingkat Lanjut tidak dipilih lagi. Program klinis intensif disarankan untuk pengayaan literasi tingkat tinggi dan pemecahan soal HOTS eksakta.`
+        }
+      ];
+
+      const toneStyles = {
+        emerald: "bg-emerald-500/[0.08] border-emerald-500/25 text-emerald-700",
+        sky: "bg-sky-500/[0.08] border-sky-500/25 text-sky-700",
+        amber: "bg-amber-500/[0.08] border-amber-500/25 text-amber-700",
+        indigo: "bg-indigo-500/[0.08] border-indigo-500/25 text-indigo-700"
+      };
+
+      document.getElementById("insightsContainer").innerHTML = items.map(it => `
+        <div class="tilt-3d rounded-2xl border ${toneStyles[it.tone]} p-4 space-y-2 shadow-sm relative overflow-hidden">
+          <div class="glare-overlay"></div>
+          <div class="flex items-center gap-2.5 font-extrabold text-sm depth-mid">
+            <i data-lucide="${it.icon}" class="w-4 h-4 shrink-0"></i>
+            <span>${it.title}</span>
+          </div>
+          <p class="text-xs sm:text-[13px] leading-relaxed text-slate-700 depth-pop">${it.body}</p>
+        </div>
+      `).join("");
+      attach3DTiltToElements();
+    }
+
+    /* ========================================================================
+       6. TAB 3: SUBJECT CARDS & SUMMARY TABLE
+       ======================================================================== */
+    let currentSubCardFilter = "all";
+
+    function renderSubjectCards() {
+      const list = COMBINED_SUBJECTS.filter(s => currentSubCardFilter === "all" || s.type === currentSubCardFilter);
+      const grid = document.getElementById("subjectCardsGrid");
+
+      const makePredBar = (stat) => {
+        if (!stat) return `<div class="h-3 rounded-full bg-slate-200/75 bar-3d-track w-full"></div>`;
+        const w = (k) => (stat.pred[k] / stat.n) * 100;
+        return `
+          <div class="h-3 rounded-full bg-slate-200/75 bar-3d-track overflow-hidden flex w-full p-0.5 gap-0.5">
+            ${stat.pred.Istimewa > 0 ? `<div style="width:${w('Istimewa')}%" class="h-full rounded-full bg-emerald-500 bar-3d-fill" title="Istimewa: ${stat.pred.Istimewa}"></div>` : ""}
+            ${stat.pred.Baik > 0 ? `<div style="width:${w('Baik')}%" class="h-full rounded-full bg-sky-500 bar-3d-fill" title="Baik: ${stat.pred.Baik}"></div>` : ""}
+            ${stat.pred.Memadai > 0 ? `<div style="width:${w('Memadai')}%" class="h-full rounded-full bg-amber-400 bar-3d-fill" title="Memadai: ${stat.pred.Memadai}"></div>` : ""}
+            ${stat.pred.Kurang > 0 ? `<div style="width:${w('Kurang')}%" class="h-full rounded-full bg-rose-500 bar-3d-fill" title="Kurang: ${stat.pred.Kurang}"></div>` : ""}
+          </div>
+        `;
+      };
+
+      grid.innerHTML = list.map((s, idx) => {
+        const deltaBadge = s.isCommon
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${s.deltaNorm >= 0 ? 'bg-emerald-500/15 text-emerald-700 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-700 border border-rose-500/30'}">
+               ${s.deltaNorm >= 0 ? '▲ +' : '▼ '}${s.deltaNorm.toFixed(1)} pt
+             </span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-500/15 text-slate-600">
+               Hanya ${s.s26 ? '2026' : '2025'}
+             </span>`;
+
+        return `
+          <div class="tilt-3d glass-panel glass-panel-hover glass-sheen rounded-3xl p-5 flex flex-col justify-between gap-4 animate-reveal" style="animation-delay: ${idx * 45}ms">
+            <div class="glare-overlay"></div>
+            <div class="flex items-start justify-between gap-2 depth-mid">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl ${s.type === 'wajib' ? 'bg-gradient-to-br from-teal-500 to-sky-500 text-white shadow-md shadow-teal-500/25' : 'bg-white/80 text-teal-600 border border-white shadow-sm'} flex items-center justify-center shrink-0">
+                  <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-extrabold text-sm sm:text-base text-slate-900 truncate" title="${s.fullName || s.id}">${s.short}</h3>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider ${s.type === 'wajib' ? 'text-teal-600' : 'text-slate-500'}">Mapel ${s.type}</span>
+                </div>
+              </div>
+              ${deltaBadge}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 depth-pop">
+              <div class="rounded-2xl bg-indigo-500/[0.08] border border-indigo-500/20 p-3 shadow-inner">
+                <div class="flex items-center justify-between text-[11px] font-bold text-indigo-700">
+                  <span>TKA 2025</span>
+                  <span>n=${s.s25 ? s.s25.n : 0}</span>
+                </div>
+                <div class="text-xl font-extrabold text-slate-900 tabular-nums mt-1">
+                  ${s.s25 ? s.s25.avgRaw.toFixed(2) : '—'}
+                </div>
+                <div class="text-[10px] text-slate-500 tabular-nums mt-0.5">
+                  ${s.s25 ? `Min ${s.s25.minRaw.toFixed(1)} • Max ${s.s25.maxRaw.toFixed(1)}` : 'Tidak diikuti'}
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-teal-500/[0.08] border border-teal-500/20 p-3 shadow-inner">
+                <div class="flex items-center justify-between text-[11px] font-bold text-teal-700">
+                  <span>TKA 2026</span>
+                  <span>n=${s.s26 ? s.s26.n : 0}</span>
+                </div>
+                <div class="text-xl font-extrabold text-slate-900 tabular-nums mt-1">
+                  ${s.s26 ? s.s26.avgNorm.toFixed(2) : '—'}
+                  ${s.s26 ? `<span class="text-[10px] font-semibold text-teal-600">idx</span>` : ''}
+                </div>
+                <div class="text-[10px] text-slate-500 tabular-nums mt-0.5">
+                  ${s.s26 ? `IRT: <strong>${s.s26.avgRaw.toFixed(2)}</strong> (200–800)` : 'Tidak diikuti'}
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-[11px]">
+              <div>
+                <div class="flex justify-between text-slate-600 mb-1">
+                  <span class="font-semibold">Predikat 2025</span>
+                  <span class="tabular-nums">${s.s25 ? `${s.s25.competentPct.toFixed(0)}% ≥ Memadai` : '—'}</span>
+                </div>
+                ${makePredBar(s.s25)}
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-600 mb-1">
+                  <span class="font-semibold">Predikat 2026</span>
+                  <span class="tabular-nums">${s.s26 ? `${s.s26.competentPct.toFixed(0)}% ≥ Memadai` : '—'}</span>
+                </div>
+                ${makePredBar(s.s26)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (window.lucide) lucide.createIcons();
+      attach3DTiltToElements();
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById("summaryTableBody");
+      tbody.innerHTML = COMBINED_SUBJECTS.map(s => {
+        const deltaTxt = s.isCommon
+          ? `<span class="font-bold ${s.deltaNorm >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${s.deltaNorm >= 0 ? '+' : ''}${s.deltaNorm.toFixed(2)}</span>`
+          : `<span class="text-slate-400">—</span>`;
+        const compTxt = s.isCommon
+          ? `${s.s25.competentPct.toFixed(0)}% → <strong class="${s.deltaComp >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${s.s26.competentPct.toFixed(0)}%</strong>`
+          : s.s26 ? `— → <strong>${s.s26.competentPct.toFixed(0)}%</strong>` : `<strong>${s.s25.competentPct.toFixed(0)}%</strong> → —`;
+
+        return `
+          <tr class="row-3d hover:bg-white/75 transition">
+            <td class="py-3 px-3 font-bold text-slate-900">${s.fullName || s.id}</td>
+            <td class="py-3 px-2 text-center">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${s.type === 'wajib' ? 'bg-teal-500/15 text-teal-700' : 'bg-slate-500/15 text-slate-600'}">${s.type}</span>
+            </td>
+            <td class="py-3 px-2 text-right text-slate-600">${s.s25 ? s.s25.n : 0} / ${s.s26 ? s.s26.n : 0}</td>
+            <td class="py-3 px-3 text-right font-semibold text-indigo-700">${s.s25 ? s.s25.avgRaw.toFixed(2) : '—'}</td>
+            <td class="py-3 px-3 text-right font-semibold text-teal-700">${s.s26 ? s.s26.avgRaw.toFixed(2) : '—'}</td>
+            <td class="py-3 px-3 text-right font-bold text-slate-900">${s.s26 ? s.s26.avgNorm.toFixed(2) : '—'}</td>
+            <td class="py-3 px-3 text-right">${deltaTxt}</td>
+            <td class="py-3 px-3 text-right text-slate-700">${compTxt}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /* ========================================================================
+       7. TAB 5: INTERACTIVE STUDENT TABLE & 3D RAPOR MODAL
+       ======================================================================== */
+    let currentStudentYear = "2026";
+    let studentSearchQuery = "";
+    let currentStudentSort = "rank";
+
+    function getPredicateBadge(p) {
+      if (!p) return `<span class="text-slate-400">—</span>`;
+      const map = {
+        Istimewa: "bg-emerald-500/15 text-emerald-700 border-emerald-500/30",
+        Baik: "bg-sky-500/15 text-sky-700 border-sky-500/30",
+        Memadai: "bg-amber-500/15 text-amber-700 border-amber-500/30",
+        Kurang: "bg-rose-500/15 text-rose-700 border-rose-500/30"
+      };
+      return `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${map[p] || ''}">${p}</span>`;
+    }
+
+    function renderStudentTable() {
+      const dataset = currentStudentYear === "2026" ? DATA_2026 : DATA_2025;
+      const rankedActive = getRankedStudents(currentStudentYear, "all5");
+      const rankMap = {};
+      rankedActive.forEach(r => { rankMap[r.no] = r.rank; });
+
+      const q = studentSearchQuery.trim().toLowerCase();
+      let rows = dataset.map(st => ({ ...st, rank: rankMap[st.no] || null })).filter(st => {
+        if (!q) return true;
+        return st.nama.toLowerCase().includes(q)
+          || st.nisn.includes(q)
+          || (st.p1 && st.p1.mapel.toLowerCase().includes(q))
+          || (st.p2 && st.p2.mapel.toLowerCase().includes(q));
+      });
+
+      if (currentStudentSort === "rank") {
+        rows.sort((a, b) => (a.rank || 999) - (b.rank || 999));
+      } else {
+        rows.sort((a, b) => a.no - b.no);
+      }
+
+      const tbody = document.getElementById("studentTableBody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-500">Tidak ada peserta yang cocok dengan pencarian "${studentSearchQuery}".</td></tr>`;
+        return;
+      }
+
+      const cellScore = (obj) => {
+        if (!obj || obj.v === null) return `<span class="text-slate-400">(-)</span>`;
+        return `<div class="font-bold text-slate-900">${obj.v.toFixed(2)}</div><div class="mt-0.5">${getPredicateBadge(obj.p)}</div>`;
+      };
+
+      tbody.innerHTML = rows.map(st => {
+        const avg = st.absent ? null : ((st.bindo.v + st.mat.v + st.bing.v + st.p1.v + st.p2.v) / 5);
+        const topRowTint = st.rank === 1 ? "bg-amber-400/10" : st.rank === 2 ? "bg-slate-400/10" : st.rank === 3 ? "bg-orange-400/10" : "";
+        return `
+          <tr onclick="openStudentModal('${currentStudentYear}', ${st.no})" class="row-3d ${topRowTint} hover:bg-white/85 transition cursor-pointer group">
+            <td class="py-3 px-2.5 text-center">${getRankBadgeHTML(st.rank, "sm")}</td>
+            <td class="py-3 px-2 font-semibold text-slate-500">${st.no}</td>
+            <td class="py-3 px-3">
+              <div class="font-bold text-slate-900 group-hover:text-teal-600 transition">${st.nama}</div>
+              <div class="text-[11px] text-slate-500">NISN: ${st.nisn} ${st.absent ? '• <span class="text-rose-500 font-semibold">Tidak Hadir (-)</span>' : ''}</div>
+            </td>
+            <td class="py-3 px-2.5 text-right">${cellScore(st.bindo)}</td>
+            <td class="py-3 px-2.5 text-right">${cellScore(st.mat)}</td>
+            <td class="py-3 px-2.5 text-right">${cellScore(st.bing)}</td>
+            <td class="py-3 px-3">
+              <div class="text-[11px] font-semibold text-slate-600">${st.p1.mapel}</div>
+              ${st.absent ? '<span class="text-slate-400">(-)</span>' : `<div class="flex items-center gap-1.5 mt-0.5"><span class="font-bold text-slate-900">${st.p1.v.toFixed(2)}</span> ${getPredicateBadge(st.p1.p)}</div>`}
+            </td>
+            <td class="py-3 px-3">
+              <div class="text-[11px] font-semibold text-slate-600">${st.p2.mapel}</div>
+              ${st.absent ? '<span class="text-slate-400">(-)</span>' : `<div class="flex items-center gap-1.5 mt-0.5"><span class="font-bold text-slate-900">${st.p2.v.toFixed(2)}</span> ${getPredicateBadge(st.p2.p)}</div>`}
+            </td>
+            <td class="py-3 px-2.5 text-right">
+              ${avg !== null ? `<span class="font-extrabold text-teal-700">${avg.toFixed(2)}</span>` : `<span class="text-slate-400">—</span>`}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openStudentModal(year, no) {
+      const dataset = year === "2026" ? DATA_2026 : DATA_2025;
+      const statsMap = year === "2026" ? STATS_2026 : STATS_2025;
+      const scale = SCALE_CONFIG[year];
+      const st = dataset.find(x => x.no === no);
+      if (!st) return;
+
+      const rankedList = getRankedStudents(year, "all5");
+      const rankInfo = rankedList.find(r => r.no === no);
+
+      document.getElementById("modalAvatar").textContent = st.nama.trim().charAt(0).toUpperCase();
+      document.getElementById("modalYearBadge").textContent = `TKA ${year} • ${scale.label} • ${rankInfo ? `Peringkat #${rankInfo.rank} dari ${rankInfo.activeTotal}` : 'Tidak Hadir'}`;
+      document.getElementById("modalName").textContent = st.nama;
+      document.getElementById("modalMeta").textContent = `NISN: ${st.nisn} • ${st.ttl} • No. Peserta: ${st.peserta}`;
+
+      const body = document.getElementById("modalBody");
+      if (st.absent) {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-rose-500/10 border border-rose-500/25 p-4 text-sm text-rose-700">
+            Peserta terdaftar pada DKHTKA ${year} dengan peminatan <strong>${st.p1.mapel}</strong> dan <strong>${st.p2.mapel}</strong>, namun seluruh kolom nilai tercatat <strong>(-)</strong> (tidak mengikuti ujian).
+          </div>`;
+      } else {
+        const rows = [
+          { label: "Bahasa Indonesia", tag: "Wajib", ...st.bindo },
+          { label: "Matematika", tag: "Wajib", ...st.mat },
+          { label: "Bahasa Inggris", tag: "Wajib", ...st.bing },
+          { label: st.p1.mapel, tag: "Pilihan 1", v: st.p1.v, p: st.p1.p },
+          { label: st.p2.mapel, tag: "Pilihan 2", v: st.p2.v, p: st.p2.p }
+        ];
+        const avg = rows.reduce((a, b) => a + b.v, 0) / rows.length;
+        const avgNorm = normalizeScore(avg, scale);
+
+        body.innerHTML = `
+          <div class="tilt-3d rounded-2xl bg-gradient-to-r from-teal-500/15 via-sky-500/15 to-amber-500/15 border border-teal-500/25 p-4 flex flex-wrap items-center justify-between gap-3 relative overflow-hidden shadow-md">
+            <div class="glare-overlay"></div>
+            <div class="flex items-center gap-3 depth-mid">
+              ${getRankBadgeHTML(rankInfo ? rankInfo.rank : null, "lg")}
+              <div>
+                <div class="text-xs font-semibold text-slate-600">Rata-rata 5 Mata Pelajaran</div>
+                <div class="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">${avg.toFixed(2)} <span class="text-xs font-semibold text-slate-500">(${scale.min}–${scale.max})</span></div>
+              </div>
+            </div>
+            <div class="text-right depth-pop">
+              <div class="text-xs font-semibold text-slate-600">Peringkat &amp; Indeks (0–100)</div>
+              <div class="text-lg font-extrabold text-teal-700 tabular-nums mt-0.5">#${rankInfo ? rankInfo.rank : '—'}/${rankInfo ? rankInfo.activeTotal : '—'} • ${avgNorm.toFixed(2)} idx</div>
+            </div>
+          </div>
+
+          <div class="space-y-3 scene-3d">
+            ${rows.map((r, idx) => {
+              const cohortAvg = statsMap[r.label] ? statsMap[r.label].avgRaw : null;
+              const diff = cohortAvg !== null ? r.v - cohortAvg : 0;
+              const pctWidth = normalizeScore(r.v, scale);
+              return `
+                <div class="tilt-3d rounded-2xl bg-white/75 border border-white/90 p-3.5 shadow-sm relative overflow-hidden animate-reveal" style="animation-delay: ${idx * 55}ms">
+                  <div class="glare-overlay"></div>
+                  <div class="flex items-center justify-between gap-2 mb-1.5 depth-mid">
+                    <div>
+                      <span class="font-bold text-sm text-slate-900">${r.label}</span>
+                      <span class="ml-1.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-600">${r.tag}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-extrabold text-sm tabular-nums text-slate-900">${r.v.toFixed(2)}</span>
+                      ${getPredicateBadge(r.p)}
+                    </div>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-slate-200/80 bar-3d-track overflow-hidden mb-1.5 p-0.5">
+                    <div class="h-full rounded-full bg-gradient-to-r from-teal-500 to-sky-500 bar-fill bar-3d-fill" style="width: ${pctWidth}%"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+                    <span>Rerata Angkatan ${year}: <strong>${cohortAvg ? cohortAvg.toFixed(2) : '—'}</strong></span>
+                    <span class="font-bold ${diff >= 0 ? 'text-emerald-600' : 'text-rose-600'}">
+                      ${diff >= 0 ? '▲ Di atas rerata (+' : '▼ Di bawah rerata ('}${diff.toFixed(2)})
+                    </span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById("studentModal");
+      const modalCard = document.getElementById("studentModalCard");
+      if (modalCard) {
+        modalCard.classList.remove("modal-3d-enter");
+        void modalCard.offsetWidth;
+        modalCard.classList.add("modal-3d-enter");
+      }
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (window.lucide) lucide.createIcons();
+      attach3DTiltToElements();
+    }
+
+    function closeStudentModal() {
+      const modal = document.getElementById("studentModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /* ========================================================================
+       8. INTERACTIVE 3D RANKING ENGINE (THREE.JS WEBGL + 3D TILT + CONFETTI)
+       ======================================================================== */
+    let currentRankYear = "2026";
+    let currentRankCriteria = "all5";
+    let rankSearchQuery = "";
+
+    let threeScene = null;
+    let threeCamera = null;
+    let threeRenderer = null;
+    let threeGroup = null;
+    let threeTopAnchors = [];
+    let threeGems = [];
+    let threeParticles = null;
+    let threeInitialized = false;
+    let threeLoopStarted = false;
+
+    let camTargetYaw = 0.0;
+    let camYaw = 0.0;
+    let camTargetPitch = 0.34;
+    let camPitch = 0.34;
+    let isDragging3D = false;
+    let prevPointerX = 0;
+    let prevPointerY = 0;
+    let spinBoost = 0;
+
+    function shortStudentName(name) {
+      const parts = name.trim().split(/\s+/);
+      if (parts.length <= 2) return name;
+      return `${parts[0]} ${parts[1]} ${parts[2].charAt(0)}.`;
+    }
+
+    /* 3D Mouse-Tracking Tilt & Dynamic Specular Glare for ALL Cards & Panels */
+    function attach3DTiltToElements() {
+      const cards = document.querySelectorAll(".tilt-3d, .tilt-3d-soft");
+      cards.forEach(card => {
+        if (card.dataset.tiltBound === "1") return;
+        card.dataset.tiltBound = "1";
+
+        const isSoft = card.classList.contains("tilt-3d-soft");
+        const maxDeg = isSoft ? 2.4 : 6.8;
+        const liftY = isSoft ? -2 : -5;
+        const scaleVal = isSoft ? 1.005 : 1.018;
+
+        let glare = card.querySelector(".glare-overlay");
+        if (!glare) {
+          glare = document.createElement("div");
+          glare.className = "glare-overlay";
+          card.prepend(glare);
+        }
+
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -maxDeg;
+          const rotateY = ((x - centerX) / centerX) * maxDeg;
+
+          card.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(${liftY}px) scale3d(${scaleVal}, ${scaleVal}, ${scaleVal})`;
+          const pctX = (x / rect.width) * 100;
+          const pctY = (y / rect.height) * 100;
+          glare.style.background = `radial-gradient(circle at ${pctX}% ${pctY}%, rgba(255,255,255,${isSoft ? 0.36 : 0.64}) 0%, rgba(255,255,255,0.10) 40%, transparent 72%)`;
+          glare.style.opacity = "1";
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+          glare.style.opacity = "0";
+        });
+      });
+    }
+
+    /* Global 3D Viewport Parallax for Floating Background Glass Crystals */
+    function init3DParallaxBackground() {
+      const layer = document.getElementById("bgCrystalLayer");
+      if (!layer) return;
+      let targetX = 0, targetY = 0, currX = 0, currY = 0;
+
+      window.addEventListener("mousemove", (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 28;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 22;
+      });
+
+      function tickParallax() {
+        currX += (targetX - currX) * 0.05;
+        currY += (targetY - currY) * 0.05;
+        layer.style.transform = `translate3d(${(-currX).toFixed(2)}px, ${(-currY).toFixed(2)}px, 0) rotateY(${(currX * 0.12).toFixed(2)}deg) rotateX(${(-currY * 0.12).toFixed(2)}deg)`;
+        requestAnimationFrame(tickParallax);
+      }
+      tickParallax();
+    }
+
+    /* Scroll-Triggered 3D Unfold Observer */
+    let reveal3DObserver = null;
+    function observe3DReveals() {
+      const els = document.querySelectorAll(".reveal-3d");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach(el => el.classList.add("is-visible"));
+        return;
+      }
+      if (!reveal3DObserver) {
+        reveal3DObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+      }
+      els.forEach(el => reveal3DObserver.observe(el));
+    }
+
+    /* Confetti Celebration Burst */
+    function launchConfettiBurst() {
+      const colors = ["#f59e0b", "#14b8a6", "#0ea5e9", "#10b981", "#6366f1", "#fbbf24"];
+      const originX = window.innerWidth * 0.5;
+      const originY = window.innerHeight * 0.36;
+      for (let i = 0; i < 48; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.4;
+        const dist = 120 + Math.random() * 240;
+        piece.style.left = `${originX}px`;
+        piece.style.top = `${originY}px`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        piece.style.setProperty("--ty", `${Math.sin(angle) * dist + 90}px`);
+        piece.style.setProperty("--rot", `${(Math.random() - 0.5) * 720}deg`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1700);
+      }
+      spinBoost = 0.095;
+    }
+
+    /* Render Overview Top 3 Spotlight Cards */
+    function renderOverviewTop3() {
+      const top3 = getRankedStudents("2026", "all5").slice(0, 3);
+      const wrap = document.getElementById("overviewTop3Grid");
+      if (!wrap) return;
+
+      const styles = [
+        { ring: "border-amber-300/85 bg-gradient-to-br from-amber-50/90 via-white/75 to-yellow-50/75", tag: "Juara 1 • Emas", medal: "medal-gold" },
+        { ring: "border-slate-300/85 bg-gradient-to-br from-slate-50/90 via-white/75 to-sky-50/75", tag: "Juara 2 • Perak", medal: "medal-silver" },
+        { ring: "border-orange-300/80 bg-gradient-to-br from-orange-50/90 via-white/75 to-amber-50/70", tag: "Juara 3 • Perunggu", medal: "medal-bronze" }
+      ];
+
+      wrap.innerHTML = top3.map((st, i) => `
+        <div onclick="openStudentModal('2026', ${st.no})" class="tilt-3d rounded-3xl border ${styles[i].ring} p-4 cursor-pointer shadow-lg shadow-slate-900/5 relative overflow-hidden">
+          <div class="glare-overlay"></div>
+          <div class="flex items-center justify-between gap-2 mb-3 depth-mid">
+            <span class="medal-3d ${styles[i].medal} w-10 h-10 text-base">${st.rank}</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/85 text-slate-700 border border-white shadow-sm">${styles[i].tag}</span>
+          </div>
+          <div class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug truncate depth-pop" title="${st.nama}">${st.nama}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5 truncate">${st.p1.mapel} &amp; ${st.p2.mapel}</div>
+          <div class="mt-3 pt-3 border-t border-slate-200/70 flex items-baseline justify-between tabular-nums depth-pop">
+            <div>
+              <div class="text-[10px] font-semibold text-slate-500 uppercase">Rerata 5 Mapel</div>
+              <div class="text-xl font-extrabold text-teal-700">${st.score.toFixed(2)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] font-semibold text-slate-500 uppercase">Indeks</div>
+              <div class="text-sm font-bold text-slate-800">${st.normScore.toFixed(1)} / 100</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      attach3DTiltToElements();
+    }
+
+    /* Initialize Three.js Interactive 3D Podium & Full-Cohort Bar Arena */
+    function initThreePodium() {
+      if (threeInitialized || typeof THREE === "undefined") return;
+      const stage = document.getElementById("podium3DStage");
+      const canvas = document.getElementById("threePodiumCanvas");
+      if (!stage || !canvas) return;
+
+      try {
+        threeScene = new THREE.Scene();
+        const w = stage.clientWidth || 800;
+        const h = stage.clientHeight || 420;
+
+        threeCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        threeRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        threeRenderer.setSize(w, h, false);
+
+        // Soft Studio Lighting for Liquid Glass Light Theme
+        const hemiLight = new THREE.HemisphereLight(0xffffff, 0xbae6fd, 1.15);
+        hemiLight.position.set(0, 12, 0);
+        threeScene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+        keyLight.position.set(8, 14, 10);
+        threeScene.add(keyLight);
+
+        const rimTeal = new THREE.PointLight(0x14b8a6, 1.35, 30);
+        rimTeal.position.set(-7, 6, -5);
+        threeScene.add(rimTeal);
+
+        const rimGold = new THREE.PointLight(0xf59e0b, 1.1, 28);
+        rimGold.position.set(7, 7, 5);
+        threeScene.add(rimGold);
+
+        // Reflective Liquid Glass Circular Stage Base
+        const baseGeo = new THREE.CylinderGeometry(6.8, 7.2, 0.28, 64);
+        const baseMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.56,
+          roughness: 0.12,
+          metalness: 0.08,
+          clearcoat: 1.0
+        });
+        const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+        baseMesh.position.y = -0.15;
+        threeScene.add(baseMesh);
+
+        // Concentric glowing glass rings on the floor
+        [2.6, 4.9, 6.6].forEach((rad, i) => {
+          const ringGeo = new THREE.RingGeometry(rad - 0.035, rad, 64);
+          const ringMat = new THREE.MeshBasicMaterial({
+            color: i === 0 ? 0xf59e0b : i === 1 ? 0x0ea5e9 : 0x14b8a6,
+            transparent: true,
+            opacity: 0.35,
+            side: THREE.DoubleSide
+          });
+          const ring = new THREE.Mesh(ringGeo, ringMat);
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.y = 0.01;
+          threeScene.add(ring);
+        });
+
+        // Floating Ambient Shimmer Particles
+        const pCount = 90;
+        const pPositions = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const r = 1.5 + Math.random() * 6.5;
+          pPositions[i * 3] = Math.cos(ang) * r;
+          pPositions[i * 3 + 1] = 0.6 + Math.random() * 5.2;
+          pPositions[i * 3 + 2] = Math.sin(ang) * r;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0x0d9488, size: 0.095, transparent: true, opacity: 0.55 });
+        threeParticles = new THREE.Points(pGeo, pMat);
+        threeScene.add(threeParticles);
+
+        threeGroup = new THREE.Group();
+        threeScene.add(threeGroup);
+
+        // Pointer / Touch Drag Orbit Controls
+        stage.addEventListener("mousedown", (e) => {
+          isDragging3D = true;
+          prevPointerX = e.clientX;
+          prevPointerY = e.clientY;
+        });
+        window.addEventListener("mouseup", () => { isDragging3D = false; });
+        window.addEventListener("mousemove", (e) => {
+          if (!isDragging3D) return;
+          const dx = e.clientX - prevPointerX;
+          const dy = e.clientY - prevPointerY;
+          prevPointerX = e.clientX;
+          prevPointerY = e.clientY;
+          camTargetYaw -= dx * 0.0085;
+          camTargetPitch = Math.max(0.14, Math.min(0.85, camTargetPitch + dy * 0.006));
+        });
+
+        stage.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 1) {
+            isDragging3D = true;
+            prevPointerX = e.touches[0].clientX;
+            prevPointerY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        stage.addEventListener("touchend", () => { isDragging3D = false; });
+        stage.addEventListener("touchmove", (e) => {
+          if (!isDragging3D || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - prevPointerX;
+          const dy = e.touches[0].clientY - prevPointerY;
+          prevPointerX = e.touches[0].clientX;
+          prevPointerY = e.touches[0].clientY;
+          camTargetYaw -= dx * 0.01;
+          camTargetPitch = Math.max(0.14, Math.min(0.85, camTargetPitch + dy * 0.006));
+        }, { passive: true });
+
+        threeInitialized = true;
+      } catch (err) {
+        console.warn("3D WebGL tidak tersedia:", err);
+      }
+    }
+
+    function buildThreePodiumGeometry(rankedList) {
+      if (!threeInitialized || !threeGroup) return;
+
+      while (threeGroup.children.length > 0) {
+        const obj = threeGroup.children[0];
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) obj.material.dispose();
+        threeGroup.remove(obj);
+      }
+      threeTopAnchors = [];
+      threeGems = [];
+
+      const top3 = rankedList.slice(0, 3);
+      const podiumSpecs = [
+        { idx: 0, x: 0,    z: 0.45, h: 3.15, color: 0xf59e0b, rim: 0xfef08a, gemColor: 0xfbbf24, labelBg: "from-amber-400 to-yellow-500 text-amber-950" },
+        { idx: 1, x: -2.0, z: 0.85, h: 2.35, color: 0x94a3b8, rim: 0xf8fafc, gemColor: 0xe2e8f0, labelBg: "from-slate-200 to-slate-300 text-slate-900" },
+        { idx: 2, x: 2.0,  z: 0.85, h: 1.85, color: 0xea580c, rim: 0xfed7aa, gemColor: 0xfb923c, labelBg: "from-orange-400 to-amber-500 text-white" }
+      ];
+
+      podiumSpecs.forEach(spec => {
+        const st = top3[spec.idx];
+        if (!st) return;
+
+        // Translucent 3D Liquid Glass Podium Pillar
+        const pedGeo = new THREE.CylinderGeometry(0.76, 0.86, spec.h, 8);
+        const pedMat = new THREE.MeshPhysicalMaterial({
+          color: spec.color,
+          transparent: true,
+          opacity: 0.80,
+          roughness: 0.14,
+          metalness: 0.25,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1
+        });
+        const ped = new THREE.Mesh(pedGeo, pedMat);
+        ped.position.set(spec.x, spec.h / 2, spec.z);
+        threeGroup.add(ped);
+
+        // Glowing Top Crystal Cap
+        const capGeo = new THREE.CylinderGeometry(0.82, 0.80, 0.12, 32);
+        const capMat = new THREE.MeshPhysicalMaterial({
+          color: spec.rim,
+          roughness: 0.1,
+          metalness: 0.3,
+          clearcoat: 1.0
+        });
+        const cap = new THREE.Mesh(capGeo, capMat);
+        cap.position.set(spec.x, spec.h + 0.06, spec.z);
+        threeGroup.add(cap);
+
+        // Floating Rotating 3D Crystal Gem Trophy above each champion
+        const gemGeo = new THREE.OctahedronGeometry(spec.idx === 0 ? 0.44 : 0.34, 0);
+        const gemMat = new THREE.MeshPhysicalMaterial({
+          color: spec.gemColor,
+          roughness: 0.06,
+          metalness: 0.45,
+          clearcoat: 1.0,
+          emissive: spec.color,
+          emissiveIntensity: 0.18
+        });
+        const gem = new THREE.Mesh(gemGeo, gemMat);
+        gem.position.set(spec.x, spec.h + 0.72, spec.z);
+        gem.userData = { baseY: spec.h + 0.72, phase: spec.idx * 1.4 };
+        threeGroup.add(gem);
+        threeGems.push(gem);
+
+        // Orbiting halo ring for Rank #1
+        if (spec.idx === 0) {
+          const haloGeo = new THREE.TorusGeometry(0.72, 0.035, 16, 48);
+          const haloMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.75 });
+          const halo = new THREE.Mesh(haloGeo, haloMat);
+          halo.position.set(spec.x, spec.h + 0.72, spec.z);
+          halo.rotation.x = Math.PI / 2.6;
+          halo.userData = { isHalo: true, baseY: spec.h + 0.72, phase: 0 };
+          threeGroup.add(halo);
+          threeGems.push(halo);
+        }
+
+        threeTopAnchors.push({
+          student: st,
+          pos: new THREE.Vector3(spec.x, spec.h + 1.38, spec.z),
+          labelBg: spec.labelBg
+        });
+      });
+
+      // Semi-Circular 3D Glass Bar Arena for ALL Ranked Students
+      const n = rankedList.length;
+      const minNorm = Math.min(...rankedList.map(r => r.normScore));
+      const maxNorm = Math.max(...rankedList.map(r => r.normScore));
+      const range = Math.max(1, maxNorm - minNorm);
+
+      rankedList.forEach((st, idx) => {
+        const t = n > 1 ? idx / (n - 1) : 0.5;
+        const angle = Math.PI * 1.12 + t * Math.PI * 0.76;
+        const radius = 5.1;
+        const h = 0.45 + ((st.normScore - minNorm) / range) * 2.25;
+
+        const barColor = idx === 0 ? 0xf59e0b : idx === 1 ? 0x94a3b8 : idx === 2 ? 0xea580c : (idx < Math.ceil(n / 2) ? 0x0d9488 : 0x38bdf8);
+        const barGeo = new THREE.BoxGeometry(0.32, h, 0.32);
+        const barMat = new THREE.MeshPhysicalMaterial({
+          color: barColor,
+          transparent: true,
+          opacity: idx < 3 ? 0.92 : 0.74,
+          roughness: 0.16,
+          metalness: 0.15,
+          clearcoat: 0.9
+        });
+        const bar = new THREE.Mesh(barGeo, barMat);
+        bar.position.set(Math.cos(angle) * radius, h / 2, Math.sin(angle) * radius);
+        bar.lookAt(0, h / 2, 0);
+        threeGroup.add(bar);
+      });
+
+      // Create clickable HTML overlay badges synced to 3D projection
+      const labelLayer = document.getElementById("podium3DLabels");
+      if (labelLayer) {
+        labelLayer.innerHTML = threeTopAnchors.map((a, i) => `
+          <button
+            id="podiumLabel-${i}"
+            type="button"
+            onclick="openStudentModal('${currentRankYear}', ${a.student.no})"
+            class="stage-3d-label glass-strong rounded-2xl px-3 py-1.5 text-center shadow-lg hover:scale-105 cursor-pointer border border-white/95"
+          >
+            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r ${a.labelBg} mb-0.5">
+              <span>#${a.student.rank}</span>
+              <span>•</span>
+              <span class="tabular-nums">${a.student.score.toFixed(2)}</span>
+            </div>
+            <div class="text-[11px] font-extrabold text-slate-900 whitespace-nowrap">${shortStudentName(a.student.nama)}</div>
+          </button>
+        `).join("");
+      }
+    }
+
+    function resizeThreePodium() {
+      if (!threeInitialized || !threeRenderer || !threeCamera) return;
+      const stage = document.getElementById("podium3DStage");
+      if (!stage || stage.clientWidth === 0) return;
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      threeCamera.aspect = w / h;
+      threeCamera.updateProjectionMatrix();
+      threeRenderer.setSize(w, h, false);
+    }
+
+    function animateThreeLoop(time) {
+      requestAnimationFrame(animateThreeLoop);
+      if (!threeInitialized || !threeRenderer || !threeCamera || !threeScene) return;
+
+      const rankTab = document.getElementById("tab-ranking");
+      if (rankTab && rankTab.classList.contains("hidden")) return;
+
+      const t = (time || 0) * 0.001;
+
+      if (!isDragging3D) {
+        camTargetYaw += 0.0022 + spinBoost;
+        spinBoost *= 0.94;
+      }
+      camYaw += (camTargetYaw - camYaw) * 0.08;
+      camPitch += (camTargetPitch - camPitch) * 0.08;
+
+      const dist = 10.2;
+      threeCamera.position.x = Math.sin(camYaw) * Math.cos(camPitch) * dist;
+      threeCamera.position.y = Math.sin(camPitch) * dist + 1.5;
+      threeCamera.position.z = Math.cos(camYaw) * Math.cos(camPitch) * dist;
+      threeCamera.lookAt(0, 1.55, 0.2);
+
+      threeGems.forEach(g => {
+        if (g.userData.isHalo) {
+          g.rotation.z = t * 1.1;
+          g.position.y = g.userData.baseY + Math.sin(t * 2.2) * 0.1;
+        } else {
+          g.rotation.y = t * 1.4 + g.userData.phase;
+          g.rotation.x = Math.sin(t * 1.1 + g.userData.phase) * 0.22;
+          g.position.y = g.userData.baseY + Math.sin(t * 2.2 + g.userData.phase) * 0.12;
+        }
+      });
+
+      if (threeParticles) {
+        threeParticles.rotation.y = t * 0.06;
+      }
+
+      threeRenderer.render(threeScene, threeCamera);
+
+      const stage = document.getElementById("podium3DStage");
+      if (stage && stage.clientWidth > 0) {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        threeTopAnchors.forEach((a, i) => {
+          const el = document.getElementById(`podiumLabel-${i}`);
+          if (!el) return;
+          const proj = a.pos.clone().project(threeCamera);
+          const x = (proj.x * 0.5 + 0.5) * w;
+          const y = (-proj.y * 0.5 + 0.5) * h;
+          const visible = proj.z < 1 && x > 24 && x < w - 24 && y > 24 && y < h - 10;
+          el.style.left = `${x}px`;
+          el.style.top = `${y}px`;
+          el.style.opacity = visible ? "1" : "0";
+          el.style.pointerEvents = visible ? "auto" : "none";
+        });
+      }
+    }
+
+    function renderRankingSection() {
+      const ranked = getRankedStudents(currentRankYear, currentRankCriteria);
+      const scale = SCALE_CONFIG[currentRankYear];
+      const criteriaLabels = {
+        all5: "Rata-rata 5 Mata Pelajaran",
+        wajib: "Rata-rata 3 Mapel Wajib",
+        "Bahasa Indonesia": "Bahasa Indonesia",
+        "Matematika": "Matematika",
+        "Bahasa Inggris": "Bahasa Inggris"
+      };
+
+      const scaleBadge = document.getElementById("podium3DScaleBadge");
+      if (scaleBadge) scaleBadge.textContent = `TKA ${currentRankYear} • ${scale.label}`;
+
+      const subtitle = document.getElementById("rankingSubtitle");
+      if (subtitle) {
+        subtitle.textContent = `Angkatan ${currentRankYear} (${ranked.length} siswa aktif) • Dasar peringkat: ${criteriaLabels[currentRankCriteria]} • Klik siswa untuk rapor detail.`;
+      }
+
+      initThreePodium();
+      resizeThreePodium();
+      buildThreePodiumGeometry(ranked);
+
+      // Render Top 3 Spatial 3D Tilt Cards
+      const top3 = ranked.slice(0, 3);
+      const top3Wrap = document.getElementById("rankingTop3Cards");
+      const podiumOrder = [top3[1], top3[0], top3[2]].filter(Boolean);
+      const cardThemes = {
+        1: { border: "border-amber-300/90 bg-gradient-to-br from-amber-50/95 via-white/80 to-yellow-50/85 md:-translate-y-2.5 shadow-xl shadow-amber-500/15", label: "Peringkat 1 • Juara Umum", medal: "medal-gold" },
+        2: { border: "border-slate-300/90 bg-gradient-to-br from-slate-50/95 via-white/80 to-sky-50/80 shadow-lg shadow-slate-500/10", label: "Peringkat 2 • Runner Up", medal: "medal-silver" },
+        3: { border: "border-orange-300/85 bg-gradient-to-br from-orange-50/90 via-white/80 to-amber-50/75 shadow-lg shadow-orange-500/10", label: "Peringkat 3 • Terbaik III", medal: "medal-bronze" }
+      };
+
+      if (top3Wrap) {
+        top3Wrap.innerHTML = podiumOrder.map(st => {
+          const th = cardThemes[st.rank];
+          return `
+            <div onclick="openStudentModal('${currentRankYear}', ${st.no})" class="tilt-3d rounded-3xl border ${th.border} p-5 cursor-pointer relative overflow-hidden">
+              <div class="glare-overlay"></div>
+              <div class="flex items-center justify-between gap-2 mb-3.5 depth-mid">
+                <span class="medal-3d ${th.medal} w-12 h-12 text-lg float-3d">${st.rank}</span>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 text-slate-700 border border-white shadow-sm">${th.label}</span>
+              </div>
+              <div class="font-extrabold text-base text-slate-900 leading-snug depth-pop">${st.nama}</div>
+              <div class="text-xs text-slate-500 mt-1">NISN: ${st.nisn} • ${st.unggulCount}/5 Mapel Unggul</div>
+              <div class="mt-4 grid grid-cols-2 gap-2.5 depth-pop">
+                <div class="rounded-2xl bg-white/80 border border-white p-2.5">
+                  <div class="text-[10px] font-bold uppercase text-slate-500">Skor (${scale.min}–${scale.max})</div>
+                  <div class="text-xl font-extrabold text-teal-700 tabular-nums mt-0.5">${st.score.toFixed(2)}</div>
+                </div>
+                <div class="rounded-2xl bg-white/80 border border-white p-2.5">
+                  <div class="text-[10px] font-bold uppercase text-slate-500">Indeks (0–100)</div>
+                  <div class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">${st.normScore.toFixed(1)}</div>
+                </div>
+              </div>
+              <div class="mt-3 text-[11px] text-slate-600 flex items-center justify-between">
+                <span class="truncate">Pilihan: <strong>${st.p1.mapel}</strong>, <strong>${st.p2.mapel}</strong></span>
+                <span class="text-teal-700 font-bold shrink-0 ml-2">Rapor →</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Full Interactive 3D Ranked Leaderboard
+      const q = rankSearchQuery.trim().toLowerCase();
+      const filtered = ranked.filter(st => !q || st.nama.toLowerCase().includes(q) || st.nisn.includes(q) || st.p1.mapel.toLowerCase().includes(q) || st.p2.mapel.toLowerCase().includes(q));
+      const listWrap = document.getElementById("rankingLeaderboardList");
+      if (!listWrap) return;
+
+      if (filtered.length === 0) {
+        listWrap.innerHTML = `<div class="py-10 text-center text-sm text-slate-500">Tidak ada siswa yang cocok dengan "${rankSearchQuery}".</div>`;
+      } else {
+        listWrap.innerHTML = filtered.map(st => {
+          const barWidth = Math.max(8, Math.min(100, st.normScore));
+          const rowHighlight = st.rank === 1
+            ? "bg-gradient-to-r from-amber-50/90 via-white/80 to-yellow-50/80 border-amber-300/80"
+            : st.rank === 2
+              ? "bg-gradient-to-r from-slate-50/90 via-white/80 to-sky-50/75 border-slate-300/80"
+              : st.rank === 3
+                ? "bg-gradient-to-r from-orange-50/85 via-white/80 to-amber-50/70 border-orange-300/75"
+                : "bg-white/62 border-white/85 hover:bg-white/88";
+          const barGradient = st.rank === 1
+            ? "from-amber-400 via-yellow-400 to-teal-500"
+            : st.rank === 2
+              ? "from-slate-400 via-sky-400 to-teal-500"
+              : st.rank === 3
+                ? "from-orange-400 via-amber-400 to-teal-500"
+                : "from-teal-500 to-sky-500";
+
+          return `
+            <div onclick="openStudentModal('${currentRankYear}', ${st.no})" class="tilt-3d-soft rounded-2xl border ${rowHighlight} p-3.5 sm:p-4 transition hover:shadow-lg cursor-pointer flex flex-col sm:flex-row sm:items-center gap-3.5 relative overflow-hidden">
+              <div class="glare-overlay"></div>
+              <div class="flex items-center gap-3.5 min-w-0 sm:w-[38%] depth-mid">
+                <div class="shrink-0">${getRankBadgeHTML(st.rank, "lg")}</div>
+                <div class="min-w-0">
+                  <div class="font-extrabold text-sm text-slate-900 truncate">${st.nama}</div>
+                  <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span>NISN: ${st.nisn}</span>
+                    <span>•</span>
+                    <span class="truncate">${st.p1.mapel} &amp; ${st.p2.mapel}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex-1 space-y-1.5 depth-mid">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 tabular-nums">
+                  <span>Indeks Capaian: <strong class="text-teal-700">${st.normScore.toFixed(2)} / 100</strong></span>
+                  <span class="${st.rank === 1 ? 'text-amber-700 font-bold' : 'text-slate-500'}">
+                    ${st.rank === 1 ? '★ Peringkat Tertinggi' : `${st.gapFromFirst.toFixed(2)} dari #1`}
+                  </span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-slate-200/75 bar-3d-track overflow-hidden p-0.5">
+                  <div class="h-full rounded-full bg-gradient-to-r ${barGradient} bar-fill bar-3d-fill" style="width: ${barWidth}%"></div>
+                </div>
+              </div>
+
+              <div class="sm:w-32 sm:text-right flex sm:block items-center justify-between border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200/60 tabular-nums depth-pop">
+                <span class="text-[11px] font-semibold text-slate-500 sm:block">Skor Asli</span>
+                <span class="text-lg font-extrabold text-slate-900">${st.score.toFixed(2)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      attach3DTiltToElements();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /* ========================================================================
+       9. UI INTERACTIVITY, TAB ROUTING & INITIALIZATION
+       ======================================================================== */
+    function renderAllChartsForActiveTab() {
+      const overviewVisible = !document.getElementById("tab-overview").classList.contains("hidden");
+      const predVisible = !document.getElementById("tab-predicates").classList.contains("hidden");
+      if (overviewVisible) {
+        renderMainChart();
+        renderRadarChart();
+        renderDeltaChart();
+      }
+      if (predVisible) {
+        renderOverallPredicateChart();
+        renderPredicateStackedChart();
+        renderPopularityChart();
+      }
+    }
+
+    function switchTab(target) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === target);
+      });
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+      const activeSec = document.getElementById(`tab-${target}`);
+      if (activeSec) {
+        activeSec.classList.remove("hidden", "animate-reveal");
+        void activeSec.offsetWidth;
+        activeSec.classList.add("animate-reveal");
+        activeSec.querySelectorAll(".reveal-3d").forEach(el => el.classList.add("is-visible"));
+      }
+
+      setTimeout(() => {
+        renderAllChartsForActiveTab();
+        if (target === "ranking") {
+          renderRankingSection();
+          resizeThreePodium();
+        }
+        attach3DTiltToElements();
+        observe3DReveals();
+      }, 40);
+    }
+
+    window.addEventListener("load", () => {
+      try {
+        renderKPICards();
+        renderInsights();
+        renderOverviewTop3();
+        renderSubjectCards();
+        renderSummaryTable();
+        renderStudentTable();
+        renderMainChart();
+        renderRadarChart();
+        renderDeltaChart();
+
+        if (window.lucide) lucide.createIcons();
+        attach3DTiltToElements();
+        init3DParallaxBackground();
+        observe3DReveals();
+
+        // Start Three.js animation loop cleanly after window load
+        if (!threeLoopStarted) {
+          threeLoopStarted = true;
+          requestAnimationFrame(animateThreeLoop);
+        }
+
+        // Tab Switching
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        // Main Chart Category Filter
+        document.querySelectorAll(".cat-filter-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentCategory = btn.dataset.cat;
+            document.querySelectorAll(".cat-filter-btn").forEach(b => {
+              b.classList.remove("bg-teal-600", "text-white", "btn-3d");
+              b.classList.add("text-slate-600");
+            });
+            btn.classList.add("bg-teal-600", "text-white", "btn-3d");
+            btn.classList.remove("text-slate-600");
+            renderMainChart();
+          });
+        });
+
+        // Metric Selector
+        document.getElementById("metricSelector").addEventListener("change", (e) => {
+          currentMetric = e.target.value;
+          renderMainChart();
+        });
+
+        // Ranking Tab Controls
+        document.querySelectorAll(".rank-year-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentRankYear = btn.dataset.rankyear;
+            document.querySelectorAll(".rank-year-btn").forEach(b => {
+              b.classList.remove("bg-teal-600", "text-white", "shadow-sm");
+              b.classList.add("text-slate-600");
+            });
+            btn.classList.add("bg-teal-600", "text-white", "shadow-sm");
+            btn.classList.remove("text-slate-600");
+            renderRankingSection();
+          });
+        });
+
+        document.getElementById("rankCriteriaSelector").addEventListener("change", (e) => {
+          currentRankCriteria = e.target.value;
+          renderRankingSection();
+        });
+
+        document.getElementById("rankSearchInput").addEventListener("input", (e) => {
+          rankSearchQuery = e.target.value;
+          renderRankingSection();
+        });
+
+        document.getElementById("btnCelebrate3D").addEventListener("click", launchConfettiBurst);
+        document.getElementById("btnResetCam3D").addEventListener("click", () => {
+          camTargetYaw = 0;
+          camTargetPitch = 0.34;
+        });
+
+        window.addEventListener("resize", resizeThreePodium);
+
+        // Subject Cards Filter
+        document.querySelectorAll(".sub-card-filter").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentSubCardFilter = btn.dataset.subfilter;
+            document.querySelectorAll(".sub-card-filter").forEach(b => {
+              b.classList.remove("bg-teal-600", "text-white", "shadow-sm");
+              b.classList.add("text-slate-600");
+            });
+            btn.classList.add("bg-teal-600", "text-white", "shadow-sm");
+            btn.classList.remove("text-slate-600");
+            renderSubjectCards();
+          });
+        });
+
+        // Predicate Year Filter
+        document.querySelectorAll(".pred-year-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentPredYear = btn.dataset.predyear;
+            document.querySelectorAll(".pred-year-btn").forEach(b => {
+              b.classList.remove("bg-teal-600", "text-white");
+              b.classList.add("text-slate-600");
+            });
+            btn.classList.add("bg-teal-600", "text-white");
+            btn.classList.remove("text-slate-600");
+            renderPredicateStackedChart();
+          });
+        });
+
+        // Student Year Toggle, Sort & Search
+        document.querySelectorAll(".st-year-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentStudentYear = btn.dataset.styear;
+            document.querySelectorAll(".st-year-btn").forEach(b => {
+              b.classList.remove("bg-teal-600", "text-white", "shadow-sm");
+              b.classList.add("text-slate-600");
+            });
+            btn.classList.add("bg-teal-600", "text-white", "shadow-sm");
+            btn.classList.remove("text-slate-600");
+            renderStudentTable();
+          });
+        });
+
+        document.getElementById("studentSortSelect").addEventListener("change", (e) => {
+          currentStudentSort = e.target.value;
+          renderStudentTable();
+        });
+
+        document.getElementById("studentSearchInput").addEventListener("input", (e) => {
+          studentSearchQuery = e.target.value;
+          renderStudentTable();
+        });
+
+        // Methodology Banner Toggle
+        const banner = document.getElementById("methodologyBanner");
+        document.getElementById("btnMethodology").addEventListener("click", () => {
+          banner.classList.toggle("hidden");
+          if (!banner.classList.contains("hidden")) {
+            banner.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+        document.getElementById("closeBannerBtn").addEventListener("click", () => {
+          banner.classList.add("hidden");
+        });
+
+        // Modal Close Handlers
+        document.getElementById("closeModalBtn").addEventListener("click", closeStudentModal);
+        document.getElementById("studentModal").addEventListener("click", (e) => {
+          if (e.target.id === "studentModal") closeStudentModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeStudentModal();
+        });
+
+      } catch (err) {
+        console.error("Kesalahan inisialisasi dasbor:", err);
+      }
+    });
+  </script>
+</body>
+</html>
